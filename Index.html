@@ -164,15 +164,15 @@ canvas{width:100%;border-radius:12px;background:#000}
 
 <section id="view-admin" class="hidden"><div class="panel">
   <h2 style="margin:0">👑 Admin — Solo Lic. Pedro Baldera</h2>
-  <p style="font-size:12px;color:#475569">Usted decide todo: Gratis, 7 días o Mensualidad. Aprueba por nube o por código de activación.</p>
+  <p style="font-size:12px;color:#475569">Usted decide todo: Gratis, 7 días o Mensualidad. Aprueba por nube en tiempo real o por código de activación.</p>
 
   <div class="soft">
-    <b>☁️ Sincronización Multi-Dispositivo (Supabase opcional)</b>
+    <b>☁️ Sincronización Multi-Dispositivo + Realtime (Supabase opcional)</b>
     <div class="grid2" style="margin-top:6px">
       <div><label style="font-size:12px">Supabase URL</label><input type="text" id="admin-sb-url" placeholder="https://xxxx.supabase.co" /></div>
       <div><label style="font-size:12px">Supabase Anon Key</label><input type="text" id="admin-sb-key" placeholder="eyJ..." /></div>
     </div>
-    <button id="btn-guardar-sync" class="btn-o" style="margin-top:8px;width:100%">☁️ Guardar y Sincronizar Ahora</button>
+    <button id="btn-guardar-sync" class="btn-o" style="margin-top:8px;width:100%">☁️ Guardar, Sincronizar y Activar Realtime</button>
   </div>
 
   <div class="soft" style="margin-top:10px"><b>📱 Número Oficial Para Notificaciones WhatsApp</b><input type="text" id="admin-whatsapp" value="18297717390" /></div>
@@ -267,6 +267,7 @@ var DEFAULT_CONFIG = {
 var CONFIG_ADMIN = Object.assign({}, DEFAULT_CONFIG, JSON.parse(localStorage.getItem("basa_admin_config") || "{}"));
 var ADMIN_WHATSAPP = (CONFIG_ADMIN.whatsapp || "18297717390").replace(/\D/g, "");
 var sbClient = null;
+var realtimeChannel = null;
 var ultimoCodigoGenerado = "";
 
 var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -279,7 +280,6 @@ function normPhone(p) {
   return d.length >= 10 ? d.slice(-10) : d;
 }
 
-// 🔑 CÓDIGOS DE ACTIVACIÓN CON CHECKSUM DETERMINISTA POR CELULAR + TIPO
 function calcularFirmaCodigo(phone8, tipo) {
   var seed = "BASA_LIC_PEDRO_BALDERA_2026|" + phone8 + "|" + tipo;
   var h = 2166136261;
@@ -307,7 +307,6 @@ function validarCodigoActivacion(codigo, celularUsuario) {
   return { valido: true, rol: rolTag === "COLAB" ? "COLABORADOR" : "PUBLICO", aprobado: true, pagado: true };
 }
 
-// ☁️ SINCRONIZACIÓN SUPABASE (OPCIONAL - TABLAS: basa_usuarios, basa_config)
 function initSupabase() {
   if (!window.supabase || !CONFIG_ADMIN.sb_url || !CONFIG_ADMIN.sb_key) {
     sbClient = null;
@@ -318,7 +317,8 @@ function initSupabase() {
   try {
     sbClient = window.supabase.createClient(CONFIG_ADMIN.sb_url.trim(), CONFIG_ADMIN.sb_key.trim());
     var st2 = document.getElementById("sync-status");
-    if (st2) st2.textContent = "• Cloud Activo";
+    if (st2) st2.textContent = "• Cloud Realtime";
+    setupRealtime();
     return sbClient;
   } catch (e) {
     sbClient = null;
@@ -326,8 +326,26 @@ function initSupabase() {
   }
 }
 
+function setupRealtime() {
+  if (!sbClient || typeof sbClient.channel !== "function") return;
+  try {
+    if (realtimeChannel && typeof sbClient.removeChannel === "function") {
+      sbClient.removeChannel(realtimeChannel);
+    }
+    realtimeChannel = sbClient
+      .channel("basa_music_live_sync")
+      .on("postgres_changes", { event: "*", schema: "public", table: "basa_usuarios" }, function() {
+        syncPullTodo();
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "basa_config" }, function() {
+        syncPullTodo();
+      })
+      .subscribe();
+  } catch (e) {}
+}
+
 async function syncPushUsuario(usuario) {
-  var client = initSupabase();
+  var client = sbClient || initSupabase();
   if (!client || !usuario) return;
   try {
     await client.from("basa_usuarios").upsert({
@@ -345,7 +363,7 @@ async function syncPushUsuario(usuario) {
 }
 
 async function syncPushConfig() {
-  var client = initSupabase();
+  var client = sbClient || initSupabase();
   if (!client) return;
   try {
     await client.from("basa_config").upsert({
@@ -362,7 +380,7 @@ async function syncPushConfig() {
 }
 
 async function syncPullTodo() {
-  var client = initSupabase();
+  var client = sbClient || initSupabase();
   if (!client) {
     refrescarEstadoUI();
     cargarAdmin();
@@ -799,7 +817,7 @@ document.getElementById("btn-canjear-codigo").addEventListener("click", async fu
 document.getElementById("btn-guardar-sync").addEventListener("click", async function() {
   await guardarConfigAdmin();
   await syncPullTodo();
-  showBanner("☁️ Configuración de sincronización guardada.");
+  showBanner("☁️ Configuración de sincronización y Realtime guardada.");
 });
 document.getElementById("admin-whatsapp").addEventListener("change", function() { guardarConfigAdmin(); showBanner("✅ WhatsApp oficial: " + CONFIG_ADMIN.whatsapp); });
 document.getElementById("admin-precio").addEventListener("change", function() { guardarConfigAdmin(); showBanner("✅ Precio actualizado: " + CONFIG_ADMIN.precio); });
