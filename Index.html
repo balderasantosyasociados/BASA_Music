@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>BASA Music FINAL — Lic. Pedro Baldera</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0F172A;color:#fff}
@@ -34,6 +35,7 @@ canvas{width:100%;border-radius:12px;background:#000}
 .badge-block{background:#FEE2E2;color:#991B1B}
 .navbtn{padding:10px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;font-weight:700;font-size:12px;color:#0F172A;white-space:nowrap}
 .navbtn.active{background:#1E3A8A;color:#fff}
+.code-box{font-family:monospace;font-weight:800;letter-spacing:1px;background:#EFF6FF;border:1px dashed #1E3A8A;color:#1E3A8A;padding:10px;border-radius:10px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -67,11 +69,12 @@ canvas{width:100%;border-radius:12px;background:#000}
 <header style="position:sticky;top:0;z-index:30;background:#fff;color:#0F172A;border-bottom:1px solid #CBD5E1">
 <div style="max-width:1000px;margin:auto;padding:10px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
   <div>
-    <div style="font-weight:800">BASA Music FINAL — Online 100%</div>
+    <div style="font-weight:800">BASA Music FINAL — Online 100% <span id="sync-status" style="font-size:11px;color:#047857">• Sync Local</span></div>
     <div style="font-size:12px;color:#475569">Hola, <b id="header-nombre">Usuario</b> <span id="header-estado" class="badge badge-ok">✅ ACTIVO</span></div>
     <div id="device-info" style="font-size:11px;font-weight:700;color:#1E3A8A"></div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button id="btn-sync-now" class="btn-o" style="width:auto;padding:10px 12px;font-size:12px">🔄 Sync</button>
     <button id="btn-compartir-app2" class="btn-g" style="width:auto;padding:10px 12px;font-size:12px">📲 Compartir APP</button>
     <button id="btn-cerrar" class="btn-o" style="width:auto;padding:10px 12px;font-size:12px">🚪 Salir</button>
   </div>
@@ -161,8 +164,19 @@ canvas{width:100%;border-radius:12px;background:#000}
 
 <section id="view-admin" class="hidden"><div class="panel">
   <h2 style="margin:0">👑 Admin — Solo Lic. Pedro Baldera</h2>
-  <p style="font-size:12px;color:#475569">Usted decide todo: Gratis, 7 días o Mensualidad. Usted aprueba o bloquea usuarios.</p>
-  <div class="soft"><b>📱 Número Oficial Para Notificaciones WhatsApp</b><input type="text" id="admin-whatsapp" value="18297717390" /></div>
+  <p style="font-size:12px;color:#475569">Usted decide todo: Gratis, 7 días o Mensualidad. Aprueba por nube o por código de activación.</p>
+
+  <div class="soft">
+    <b>☁️ Sincronización Multi-Dispositivo (Supabase opcional)</b>
+    <div class="grid2" style="margin-top:6px">
+      <div><label style="font-size:12px">Supabase URL</label><input type="text" id="admin-sb-url" placeholder="https://xxxx.supabase.co" /></div>
+      <div><label style="font-size:12px">Supabase Anon Key</label><input type="text" id="admin-sb-key" placeholder="eyJ..." /></div>
+    </div>
+    <button id="btn-guardar-sync" class="btn-o" style="margin-top:8px;width:100%">☁️ Guardar y Sincronizar Ahora</button>
+  </div>
+
+  <div class="soft" style="margin-top:10px"><b>📱 Número Oficial Para Notificaciones WhatsApp</b><input type="text" id="admin-whatsapp" value="18297717390" /></div>
+
   <div class="soft" style="margin-top:10px">
     <b>💰 ¿Cómo Quiere Cobrar?</b>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
@@ -173,7 +187,22 @@ canvas{width:100%;border-radius:12px;background:#000}
     <div style="margin-top:8px"><label><b>💵 Precio Mensual</b></label><input type="text" id="admin-precio" value="RD$ 500 / mes" /></div>
     <div id="modo-actual" style="font-size:13px;font-weight:700;margin-top:8px"></div>
   </div>
+
+  <div class="soft" style="margin-top:10px">
+    <b>🔑 Generador de Código de Activación por Celular</b>
+    <div class="grid2" style="margin-top:6px">
+      <div><label style="font-size:12px">Celular del Usuario</label><input type="text" id="gen-codigo-cel" placeholder="Ej: 8091234567" /></div>
+      <div><label style="font-size:12px">Nivel de Acceso</label><select id="gen-codigo-rol"><option value="FULL">✅ Usuario FULL</option><option value="COLAB">👥 Colaborador FULL</option></select></div>
+    </div>
+    <button id="btn-generar-codigo" class="btn-p" style="margin-top:8px">🔑 Generar Código de Activación</button>
+    <div id="codigo-generado-box" class="hidden" style="margin-top:8px">
+      <div id="codigo-generado-texto" class="code-box"></div>
+      <button id="btn-enviar-codigo-wa" class="btn-g" style="margin-top:6px;width:100%">📲 Enviar Código por WhatsApp</button>
+    </div>
+  </div>
+
   <div class="soft" style="margin-top:10px"><b>👥 Usuarios Registrados — Usted Aprueba</b><div id="lista-usuarios" style="margin-top:8px"></div></div>
+
   <div class="soft" style="margin-top:10px">
     <b>🔐 Permisos Generales</b>
     <div style="font-size:13px;margin-top:6px">
@@ -187,7 +216,7 @@ canvas{width:100%;border-radius:12px;background:#000}
 </div></section>
 
 <section id="view-perfil" class="hidden"><div class="panel">
-  <h2 style="margin:0">👤 Mi Perfil</h2>
+  <h2 style="margin:0">👤 Mi Perfil y Activación</h2>
   <div class="grid2" style="margin-top:10px">
     <div><label><b>✍️ Nombre</b></label><input type="text" id="mi-nombre" /></div>
     <div><label><b>📱 Celular</b></label><input type="text" id="mi-celular" /></div>
@@ -195,6 +224,14 @@ canvas{width:100%;border-radius:12px;background:#000}
     <div><label><b>© Firma</b></label><input type="text" id="mi-firma" /></div>
   </div>
   <button id="btn-guardar-perfil" class="btn-g" style="margin-top:10px;width:100%">💾 Guardar Mi Perfil</button>
+
+  <div class="soft" style="margin-top:12px">
+    <b>🔑 Canjear Código de Activación</b>
+    <p style="font-size:12px;color:#475569;margin:4px 0 8px">Si el Admin le envió un código de activación, escríbalo aquí para activar su cuenta al instante.</p>
+    <input type="text" id="input-codigo-activar" placeholder="Ej: BASA-80912345-FULL-XXXX" />
+    <button id="btn-canjear-codigo" class="btn-p" style="margin-top:8px">🔓 Activar Con Código</button>
+  </div>
+
   <div id="certificado-box" class="hidden" style="margin-top:10px;background:#FFFBEB;border:1px solid #F59E0B;border-radius:12px;padding:12px;font-size:13px"></div>
   <button id="btn-ver-certificado" class="btn-o" style="margin-top:8px;width:100%">📜 Ver Mi Certificado</button>
   <button id="btn-cerrar-sesion" class="btn-r" style="margin-top:8px;width:100%">🚪 Cerrar Sesión / Cambiar Usuario</button>
@@ -223,10 +260,14 @@ var DEFAULT_CONFIG = {
   perm_publico_crear: true,
   perm_publico_video: false,
   perm_publico_descargar: true,
-  perm_colab_full: true
+  perm_colab_full: true,
+  sb_url: "",
+  sb_key: ""
 };
 var CONFIG_ADMIN = Object.assign({}, DEFAULT_CONFIG, JSON.parse(localStorage.getItem("basa_admin_config") || "{}"));
 var ADMIN_WHATSAPP = (CONFIG_ADMIN.whatsapp || "18297717390").replace(/\D/g, "");
+var sbClient = null;
+var ultimoCodigoGenerado = "";
 
 var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 var isAndroid = /Android/.test(navigator.userAgent);
@@ -236,6 +277,132 @@ if (elDev) elDev.textContent = isIOS ? "🍎 iPhone — Online" : isAndroid ? "�
 function normPhone(p) {
   var d = String(p || "").replace(/\D/g, "");
   return d.length >= 10 ? d.slice(-10) : d;
+}
+
+// 🔑 CÓDIGOS DE ACTIVACIÓN CON CHECKSUM DETERMINISTA POR CELULAR + TIPO
+function calcularFirmaCodigo(phone8, tipo) {
+  var seed = "BASA_LIC_PEDRO_BALDERA_2026|" + phone8 + "|" + tipo;
+  var h = 2166136261;
+  for (var i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(-4);
+}
+function generarCodigoActivacion(celular, tipo) {
+  var p8 = normPhone(celular).slice(-8).padStart(8, "0");
+  var rolTag = tipo === "COLAB" ? "COLAB" : "FULL";
+  var sig = calcularFirmaCodigo(p8, rolTag);
+  return "BASA-" + p8 + "-" + rolTag + "-" + sig;
+}
+function validarCodigoActivacion(codigo, celularUsuario) {
+  var partes = String(codigo || "").trim().toUpperCase().split("-");
+  if (partes.length !== 4 || partes[0] !== "BASA") return { valido: false, motivo: "Formato de código inválido." };
+  var p8 = partes[1], rolTag = partes[2], sig = partes[3];
+  if (rolTag !== "FULL" && rolTag !== "COLAB") return { valido: false, motivo: "Tipo de acceso desconocido." };
+  var esperado = calcularFirmaCodigo(p8, rolTag);
+  if (sig !== esperado) return { valido: false, motivo: "Código de activación no válido o alterado." };
+  var user8 = normPhone(celularUsuario).slice(-8);
+  if (user8 && p8 !== user8) return { valido: false, motivo: "Este código pertenece a otro número de celular." };
+  return { valido: true, rol: rolTag === "COLAB" ? "COLABORADOR" : "PUBLICO", aprobado: true, pagado: true };
+}
+
+// ☁️ SINCRONIZACIÓN SUPABASE (OPCIONAL - TABLAS: basa_usuarios, basa_config)
+function initSupabase() {
+  if (!window.supabase || !CONFIG_ADMIN.sb_url || !CONFIG_ADMIN.sb_key) {
+    sbClient = null;
+    var st = document.getElementById("sync-status");
+    if (st) st.textContent = "• Sync Local";
+    return null;
+  }
+  try {
+    sbClient = window.supabase.createClient(CONFIG_ADMIN.sb_url.trim(), CONFIG_ADMIN.sb_key.trim());
+    var st2 = document.getElementById("sync-status");
+    if (st2) st2.textContent = "• Cloud Activo";
+    return sbClient;
+  } catch (e) {
+    sbClient = null;
+    return null;
+  }
+}
+
+async function syncPushUsuario(usuario) {
+  var client = initSupabase();
+  if (!client || !usuario) return;
+  try {
+    await client.from("basa_usuarios").upsert({
+      telefono_norm: normPhone(usuario.celular),
+      nombre: usuario.nombre,
+      celular: usuario.celular,
+      correo: usuario.correo || "",
+      rol: usuario.rol || "PUBLICO",
+      aprobado_por_admin: !!usuario.aprobado_por_admin,
+      pagado: !!usuario.pagado,
+      bloqueado: !!usuario.bloqueado,
+      fecha_instalacion: usuario.fecha_instalacion || new Date().toISOString()
+    }, { onConflict: "telefono_norm" });
+  } catch (e) {}
+}
+
+async function syncPushConfig() {
+  var client = initSupabase();
+  if (!client) return;
+  try {
+    await client.from("basa_config").upsert({
+      id: "main",
+      modo: CONFIG_ADMIN.modo,
+      precio: CONFIG_ADMIN.precio,
+      whatsapp: CONFIG_ADMIN.whatsapp,
+      perm_publico_crear: !!CONFIG_ADMIN.perm_publico_crear,
+      perm_publico_video: !!CONFIG_ADMIN.perm_publico_video,
+      perm_publico_descargar: !!CONFIG_ADMIN.perm_publico_descargar,
+      perm_colab_full: !!CONFIG_ADMIN.perm_colab_full
+    }, { onConflict: "id" });
+  } catch (e) {}
+}
+
+async function syncPullTodo() {
+  var client = initSupabase();
+  if (!client) {
+    refrescarEstadoUI();
+    cargarAdmin();
+    return;
+  }
+  try {
+    var cfgRes = await client.from("basa_config").select("*").eq("id", "main").maybeSingle();
+    if (cfgRes && cfgRes.data) {
+      CONFIG_ADMIN = Object.assign({}, CONFIG_ADMIN, {
+        modo: cfgRes.data.modo || CONFIG_ADMIN.modo,
+        precio: cfgRes.data.precio || CONFIG_ADMIN.precio,
+        whatsapp: cfgRes.data.whatsapp || CONFIG_ADMIN.whatsapp,
+        perm_publico_crear: cfgRes.data.perm_publico_crear !== undefined ? !!cfgRes.data.perm_publico_crear : CONFIG_ADMIN.perm_publico_crear,
+        perm_publico_video: cfgRes.data.perm_publico_video !== undefined ? !!cfgRes.data.perm_publico_video : CONFIG_ADMIN.perm_publico_video,
+        perm_publico_descargar: cfgRes.data.perm_publico_descargar !== undefined ? !!cfgRes.data.perm_publico_descargar : CONFIG_ADMIN.perm_publico_descargar,
+        perm_colab_full: cfgRes.data.perm_colab_full !== undefined ? !!cfgRes.data.perm_colab_full : CONFIG_ADMIN.perm_colab_full
+      });
+      ADMIN_WHATSAPP = (CONFIG_ADMIN.whatsapp || "18297717390").replace(/\D/g, "");
+      localStorage.setItem("basa_admin_config", JSON.stringify(CONFIG_ADMIN));
+    }
+
+    var usrRes = await client.from("basa_usuarios").select("*");
+    if (usrRes && Array.isArray(usrRes.data) && usrRes.data.length) {
+      var mapped = usrRes.data.map(function(r) {
+        return {
+          nombre: r.nombre,
+          celular: r.celular,
+          correo: r.correo || "",
+          rol: r.rol || "PUBLICO",
+          aprobado_por_admin: !!r.aprobado_por_admin,
+          pagado: !!r.pagado,
+          bloqueado: !!r.bloqueado,
+          fecha_instalacion: r.fecha_instalacion || new Date().toISOString()
+        };
+      });
+      saveListaUsuarios(mapped);
+    }
+    refrescarEstadoUI();
+    cargarAdmin();
+  } catch (e) {}
 }
 
 function showBanner(m, e) {
@@ -281,7 +448,6 @@ function getCreditos() {
   return "Sistema: BASA Music FINAL\nÚnico Creador: Lic. Pedro Anibal Baldera Rondon\nAutor: " + getMiNombre() + "\n" + getMiFirma();
 }
 
-// ✅ VERIFICACIÓN CENTRALIZADA FULL FUNCIONAL
 function evaluarEstadoUsuario(u) {
   var av = document.getElementById("aviso-vencido");
   if (!u) return { ok: false, estado: "SIN_SESION", etiqueta: "SIN ACCESO", badge: "badge-block", rol: "PUBLICO" };
@@ -291,7 +457,7 @@ function evaluarEstadoUsuario(u) {
 
   if (u.bloqueado) {
     av.classList.remove("hidden");
-    av.innerHTML = "🚫 Su cuenta está bloqueada por el Admin. Contacte a soporte si considera que es un error. <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#B91C1C;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 WhatsApp Admin</button>";
+    av.innerHTML = "🚫 Su cuenta está bloqueada por el Admin. <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#B91C1C;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 WhatsApp Admin</button>";
     return { ok: false, estado: "BLOQUEADO", etiqueta: "BLOQUEADO", badge: "badge-block", rol: rol };
   }
 
@@ -324,13 +490,13 @@ function evaluarEstadoUsuario(u) {
       return { ok: true, estado: "TRIAL_7", etiqueta: "🎁 PRUEBA (" + rest + "d)", badge: "badge-trial", rol: rol };
     }
     av.classList.remove("hidden");
-    av.innerHTML = "⏰ Su prueba de 7 días venció. Pida activación al Admin. Precio: " + escapeHtml(CONFIG_ADMIN.precio) + " <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#B91C1C;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 Pedir Activación por WhatsApp</button>";
+    av.innerHTML = "⏰ Su prueba de 7 días venció. Precio: " + escapeHtml(CONFIG_ADMIN.precio) + " <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#B91C1C;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 Pedir Activación</button> <button type=\"button\" onclick=\"switchView('view-perfil')\" style=\"background:#1E3A8A;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:4px\">🔑 Tengo Código</button>";
     return { ok: false, estado: "VENCIDO", etiqueta: "⏰ VENCIDO", badge: "badge-block", rol: rol };
   }
 
   if (CONFIG_ADMIN.modo === "MENSUAL") {
     av.classList.remove("hidden");
-    av.innerHTML = "💳 Requiere activación mensual (" + escapeHtml(CONFIG_ADMIN.precio) + "). Solicite aprobación al Admin por WhatsApp. <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#1E3A8A;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 Solicitar Activación</button>";
+    av.innerHTML = "💳 Requiere activación mensual (" + escapeHtml(CONFIG_ADMIN.precio) + "). <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#1E3A8A;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 Solicitar Activación</button> <button type=\"button\" onclick=\"switchView('view-perfil')\" style=\"background:#047857;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:4px\">🔑 Canjear Código</button>";
     return { ok: false, estado: "PENDIENTE_PAGO", etiqueta: "💳 PENDIENTE", badge: "badge-trial", rol: rol };
   }
 
@@ -338,10 +504,7 @@ function evaluarEstadoUsuario(u) {
   return { ok: true, estado: "ACTIVO", etiqueta: "✅ ACTIVO", badge: "badge-ok", rol: rol };
 }
 
-function verificarAcceso() {
-  return evaluarEstadoUsuario(getUsuarioActual()).ok;
-}
-
+function verificarAcceso() { return evaluarEstadoUsuario(getUsuarioActual()).ok; }
 function tienePermisoAccion(accion) {
   var u = getUsuarioActual();
   var ev = evaluarEstadoUsuario(u);
@@ -360,7 +523,7 @@ function pedirActivacion() {
   window.open("https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
-document.getElementById("btn-confirmar-instalar").addEventListener("click", function() {
+document.getElementById("btn-confirmar-instalar").addEventListener("click", async function() {
   var nombre = document.getElementById("reg-nombre").value.trim();
   var celular = document.getElementById("reg-celular").value.trim();
   var correo = document.getElementById("reg-correo").value.trim();
@@ -398,12 +561,9 @@ document.getElementById("btn-confirmar-instalar").addEventListener("click", func
 
   saveListaUsuarios(lista);
   localStorage.setItem("basa_usuario_actual", JSON.stringify(usuario));
-  localStorage.setItem("basa_perfil", JSON.stringify({
-    nombre: nombre,
-    celular: celular,
-    correo: correo,
-    firma: "© " + nombre + " — Todos los derechos reservados"
-  }));
+  localStorage.setItem("basa_perfil", JSON.stringify({ nombre: nombre, celular: celular, correo: correo, firma: "© " + nombre + " — Todos los derechos reservados" }));
+
+  await syncPushUsuario(usuario);
 
   document.getElementById("instalar-msg").style.color = "#047857";
   document.getElementById("instalar-msg").textContent = "✅ ¡Instalado! Bienvenido " + nombre + ". Entrando...";
@@ -436,6 +596,8 @@ function mostrarApp() {
     document.getElementById("mi-correo").value = u.correo || "";
     document.getElementById("autor-firma").value = u.nombre;
   }
+  initSupabase();
+  syncPullTodo();
   var ev = refrescarEstadoUI();
   cargarAdmin();
   initGenre();
@@ -447,6 +609,11 @@ if (getUsuarioActual()) {
   document.getElementById("pantalla-instalar").classList.add("hidden");
   document.getElementById("app-principal").classList.remove("hidden");
 }
+
+document.getElementById("btn-sync-now").addEventListener("click", async function() {
+  await syncPullTodo();
+  showBanner("🔄 Sincronización actualizada.");
+});
 
 function cerrarSesion() {
   if (confirm("¿Salir y cambiar de usuario?")) {
@@ -486,11 +653,15 @@ document.getElementById("btn-instalar-pwa").addEventListener("click", async func
   }
 });
 
-function guardarConfigAdmin() {
+async function guardarConfigAdmin() {
   CONFIG_ADMIN.precio = document.getElementById("admin-precio").value;
   CONFIG_ADMIN.whatsapp = document.getElementById("admin-whatsapp").value.replace(/\D/g, "") || "18297717390";
+  CONFIG_ADMIN.sb_url = document.getElementById("admin-sb-url").value.trim();
+  CONFIG_ADMIN.sb_key = document.getElementById("admin-sb-key").value.trim();
   ADMIN_WHATSAPP = CONFIG_ADMIN.whatsapp;
   localStorage.setItem("basa_admin_config", JSON.stringify(CONFIG_ADMIN));
+  initSupabase();
+  await syncPushConfig();
   refrescarEstadoUI();
 }
 function setModoCobro(modo) {
@@ -502,6 +673,8 @@ function setModoCobro(modo) {
 function cargarAdmin() {
   document.getElementById("admin-whatsapp").value = CONFIG_ADMIN.whatsapp;
   document.getElementById("admin-precio").value = CONFIG_ADMIN.precio;
+  document.getElementById("admin-sb-url").value = CONFIG_ADMIN.sb_url || "";
+  document.getElementById("admin-sb-key").value = CONFIG_ADMIN.sb_key || "";
   document.getElementById("modo-actual").textContent = "Modo actual: " + CONFIG_ADMIN.modo + " — Precio: " + CONFIG_ADMIN.precio + " — WhatsApp: " + CONFIG_ADMIN.whatsapp;
   document.getElementById("perm-publico-crear").checked = !!CONFIG_ADMIN.perm_publico_crear;
   document.getElementById("perm-publico-video").checked = !!CONFIG_ADMIN.perm_publico_video;
@@ -522,63 +695,125 @@ function cargarAdmin() {
     d.innerHTML = "<b>" + escapeHtml(u.nombre) + "</b> • " + escapeHtml(u.celular) + " • <b>" + escapeHtml(u.rol || "PUBLICO") + "</b> • " + estadoTxt +
       "<br><button type=\"button\" onclick=\"aprobarUsuario(" + i + ")\" style=\"background:#047857;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;margin-top:4px;min-height:36px\">✅ Aprobar Full</button> " +
       "<button type=\"button\" onclick=\"hacerColaborador(" + i + ")\" style=\"background:#1E3A8A;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;min-height:36px\">👥 Colaborador</button> " +
+      "<button type=\"button\" onclick=\"prepararCodigoUsuario(" + i + ")\" style=\"background:#F59E0B;color:#000;border:none;padding:6px 10px;border-radius:6px;font-weight:700;min-height:36px\">🔑 Código</button> " +
       "<button type=\"button\" onclick=\"eliminarUsuario(" + i + ")\" style=\"background:#B91C1C;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;min-height:36px\">🗑️ Bloquear</button>";
     el.appendChild(d);
   });
 }
-function aprobarUsuario(i) {
+
+async function aprobarUsuario(i) {
   var l = getListaUsuarios();
   if (!l[i]) return;
   l[i].aprobado_por_admin = true;
   l[i].pagado = true;
   l[i].bloqueado = false;
   saveListaUsuarios(l);
+  await syncPushUsuario(l[i]);
   refrescarEstadoUI();
   cargarAdmin();
   showBanner("✅ " + l[i].nombre + " aprobado Full.");
 }
-function hacerColaborador(i) {
+async function hacerColaborador(i) {
   var l = getListaUsuarios();
   if (!l[i]) return;
   l[i].rol = "COLABORADOR";
   l[i].aprobado_por_admin = true;
   l[i].bloqueado = false;
   saveListaUsuarios(l);
+  await syncPushUsuario(l[i]);
   refrescarEstadoUI();
   cargarAdmin();
   showBanner("👥 " + l[i].nombre + " ahora es Colaborador Full.");
 }
-function eliminarUsuario(i) {
+async function eliminarUsuario(i) {
   if (!confirm("¿Bloquear este usuario?")) return;
   var l = getListaUsuarios();
   if (!l[i]) return;
   l[i].bloqueado = true;
   l[i].aprobado_por_admin = false;
   saveListaUsuarios(l);
+  await syncPushUsuario(l[i]);
   refrescarEstadoUI();
   cargarAdmin();
   showBanner("🚫 Usuario bloqueado.", true);
 }
 
-document.getElementById("admin-whatsapp").addEventListener("change", function() {
-  guardarConfigAdmin();
-  showBanner("✅ WhatsApp oficial: " + CONFIG_ADMIN.whatsapp);
+function prepararCodigoUsuario(i) {
+  var l = getListaUsuarios();
+  if (!l[i]) return;
+  document.getElementById("gen-codigo-cel").value = l[i].celular;
+  var tipo = l[i].rol === "COLABORADOR" ? "COLAB" : "FULL";
+  document.getElementById("gen-codigo-rol").value = tipo;
+  var code = generarCodigoActivacion(l[i].celular, tipo);
+  ultimoCodigoGenerado = code;
+  document.getElementById("codigo-generado-box").classList.remove("hidden");
+  document.getElementById("codigo-generado-texto").textContent = code + " (" + l[i].nombre + ")";
+}
+
+document.getElementById("btn-generar-codigo").addEventListener("click", function() {
+  var cel = document.getElementById("gen-codigo-cel").value.trim();
+  var tipo = document.getElementById("gen-codigo-rol").value;
+  if (!cel) { showBanner("Escriba el celular del usuario para generar el código.", true); return; }
+  var code = generarCodigoActivacion(cel, tipo);
+  ultimoCodigoGenerado = code;
+  document.getElementById("codigo-generado-box").classList.remove("hidden");
+  document.getElementById("codigo-generado-texto").textContent = code;
+  showBanner("🔑 Código generado: " + code);
 });
-document.getElementById("admin-precio").addEventListener("change", function() {
-  guardarConfigAdmin();
-  showBanner("✅ Precio actualizado: " + CONFIG_ADMIN.precio);
+
+document.getElementById("btn-enviar-codigo-wa").addEventListener("click", function() {
+  var cel = document.getElementById("gen-codigo-cel").value.trim().replace(/\D/g, "");
+  var code = ultimoCodigoGenerado || document.getElementById("codigo-generado-texto").textContent.split(" ")[0];
+  if (!code) return;
+  var msg = "🎵 BASA Music FINAL — Su código de activación es:\n\n🔑 " + code + "\n\nAbra la app (" + SITE_URL + "), vaya a Perfil > Canjear Código e ingréselo.";
+  var target = cel.length >= 10 ? (cel.length === 10 ? "1" + cel : cel) : "";
+  var url = target ? ("https://wa.me/" + target + "?text=" + encodeURIComponent(msg)) : ("https://wa.me/?text=" + encodeURIComponent(msg));
+  window.open(url, "_blank");
 });
-document.getElementById("btn-guardar-permisos").addEventListener("click", function() {
+
+document.getElementById("btn-canjear-codigo").addEventListener("click", async function() {
+  var code = document.getElementById("input-codigo-activar").value.trim();
+  var u = getUsuarioActual();
+  if (!u) { showBanner("Inicie sesión o regístrese primero.", true); return; }
+  var res = validarCodigoActivacion(code, u.celular);
+  if (!res.valido) { showBanner("❌ " + res.motivo, true); return; }
+
+  u.aprobado_por_admin = true;
+  u.pagado = true;
+  u.bloqueado = false;
+  if (res.rol === "COLABORADOR") u.rol = "COLABORADOR";
+
+  localStorage.setItem("basa_usuario_actual", JSON.stringify(u));
+  var l = getListaUsuarios();
+  var idx = l.findIndex(function(item) { return normPhone(item.celular) === normPhone(u.celular); });
+  if (idx >= 0) l[idx] = u;
+  else l.unshift(u);
+  saveListaUsuarios(l);
+  await syncPushUsuario(u);
+
+  refrescarEstadoUI();
+  cargarAdmin();
+  showBanner("🔓 ¡Código canjeado! Su cuenta ahora tiene acceso FULL.");
+});
+
+document.getElementById("btn-guardar-sync").addEventListener("click", async function() {
+  await guardarConfigAdmin();
+  await syncPullTodo();
+  showBanner("☁️ Configuración de sincronización guardada.");
+});
+document.getElementById("admin-whatsapp").addEventListener("change", function() { guardarConfigAdmin(); showBanner("✅ WhatsApp oficial: " + CONFIG_ADMIN.whatsapp); });
+document.getElementById("admin-precio").addEventListener("change", function() { guardarConfigAdmin(); showBanner("✅ Precio actualizado: " + CONFIG_ADMIN.precio); });
+document.getElementById("btn-guardar-permisos").addEventListener("click", async function() {
   CONFIG_ADMIN.perm_publico_crear = document.getElementById("perm-publico-crear").checked;
   CONFIG_ADMIN.perm_publico_video = document.getElementById("perm-publico-video").checked;
   CONFIG_ADMIN.perm_publico_descargar = document.getElementById("perm-publico-descargar").checked;
   CONFIG_ADMIN.perm_colab_full = document.getElementById("perm-colab-full").checked;
-  guardarConfigAdmin();
+  await guardarConfigAdmin();
   cargarAdmin();
   showBanner("✅ Permisos guardados.");
 });
 
-document.getElementById("btn-guardar-perfil").addEventListener("click", function() {
+document.getElementById("btn-guardar-perfil").addEventListener("click", async function() {
   var nombre = document.getElementById("mi-nombre").value.trim() || "Artista Independiente";
   var celular = document.getElementById("mi-celular").value.trim();
   var correo = document.getElementById("mi-correo").value.trim();
@@ -593,11 +828,9 @@ document.getElementById("btn-guardar-perfil").addEventListener("click", function
     localStorage.setItem("basa_usuario_actual", JSON.stringify(u));
     var l = getListaUsuarios();
     var idx = l.findIndex(function(item) { return normPhone(item.celular) === normPhone(celular); });
-    if (idx >= 0) {
-      l[idx].nombre = nombre;
-      l[idx].correo = correo;
-      saveListaUsuarios(l);
-    }
+    if (idx >= 0) { l[idx].nombre = nombre; l[idx].correo = correo; }
+    saveListaUsuarios(l);
+    await syncPushUsuario(u);
   }
   document.getElementById("autor-firma").value = nombre;
   document.getElementById("header-nombre").textContent = nombre;
@@ -633,7 +866,7 @@ function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, function(c) 
 function switchView(id) {
   var ev = refrescarEstadoUI();
   if (!ev.ok && id !== "view-admin" && id !== "view-perfil") {
-    showBanner("Acceso restringido (" + ev.etiqueta + "). Solicite activación al Admin.", true);
+    showBanner("Acceso restringido (" + ev.etiqueta + "). Solicite activación o canjee un código.", true);
     return;
   }
   ["view-crear", "view-video", "view-biblioteca", "view-admin", "view-perfil"].forEach(function(v) {
@@ -648,9 +881,7 @@ function switchView(id) {
 }
 
 document.querySelectorAll("[data-view]").forEach(function(b) {
-  b.addEventListener("click", function() {
-    switchView(b.getAttribute("data-view"));
-  });
+  b.addEventListener("click", function() { switchView(b.getAttribute("data-view")); });
 });
 
 function ponerEjemplo(t) { document.getElementById("idea-text").value = t; showBanner("Ejemplo puesto. Elija género y pulse Crear."); }
@@ -764,10 +995,7 @@ function triggerDownload(blob, name) {
 
 document.getElementById("btn-crear-todo").addEventListener("click", function() {
   unlockAudio();
-  if (!tienePermisoAccion("crear")) {
-    showBanner("No tiene permiso para crear canciones o su acceso está vencido.", true);
-    return;
-  }
+  if (!tienePermisoAccion("crear")) { showBanner("No tiene permiso para crear canciones o su acceso está vencido.", true); return; }
   var idea = document.getElementById("idea-text").value;
   if (!idea.trim()) { showBanner("Escriba 1 palabra, frase o párrafo.", true); return; }
   var genre = document.getElementById("genero-select").value, voice = document.getElementById("voz-select").value;
@@ -908,15 +1136,8 @@ function iniciarVideo() {
 
 document.getElementById("btn-generar-video").addEventListener("click", function() {
   unlockAudio();
-  if (!tienePermisoAccion("video")) {
-    showBanner("Video no permitido para su perfil actual o acceso vencido.", true);
-    return;
-  }
-  if (!document.getElementById("edit-song-title").value) {
-    showBanner("Cree su canción primero.", true);
-    switchView("view-crear");
-    return;
-  }
+  if (!tienePermisoAccion("video")) { showBanner("Video no permitido para su perfil actual o acceso vencido.", true); return; }
+  if (!document.getElementById("edit-song-title").value) { showBanner("Cree su canción primero.", true); switchView("view-crear"); return; }
   iniciarVideo();
 });
 
