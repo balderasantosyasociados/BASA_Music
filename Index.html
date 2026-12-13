@@ -19,7 +19,7 @@ input,select,textarea{width:100%;background:#fff;border:1px solid #94A3B8;border
 .btn-p{background:#1E3A8A;color:#fff;font-weight:700;border-radius:12px;padding:12px;width:100%}
 .btn-g{background:#047857;color:#fff;font-weight:700;border-radius:12px;padding:12px}
 .btn-r{background:#B91C1C;color:#fff;font-weight:700;border-radius:12px;padding:12px}
-.btn-o{background:#fff;border:1px solid #94A3B8;font-weight:600;border-radius:12px;padding:12px}
+.btn-o{background:#fff;border:1px solid #94A3B8;font-weight:600;border-radius:12px;padding:12px;color:#0F172A}
 .btn-y{background:#F59E0B;color:#000;font-weight:700;border-radius:12px;padding:12px}
 .hidden{display:none!important}
 .creditos{background:#0F172A;color:#fff;text-align:center;padding:12px;font-size:12px;border-radius:12px;border:1px solid #FDE68A}
@@ -43,140 +43,912 @@ canvas{width:100%;border-radius:12px;background:#000}
 <h1 style="margin:4px 0">BASA Music FINAL</h1>
 <p style="font-size:13px;color:#475569">Música + Video + Percusión<br>PC • Celular • iPhone • Android • Tablet • Online 100%</p>
 <div style="background:#FFFBEB;border:1px solid #F59E0B;border-radius:10px;padding:10px;font-size:13px;text-align:left"><b>👑 Único Creador:</b><br>Lic. Pedro Anibal Baldera Rondon<br>Baldera Santos &amp; Asociados</div>
-<div style="margin-top:12px;text-align:left"><label><b>✍️ Su Nombre *</b></label><input type="text" id="reg-nombre" placeholder="Ej: Juan Pérez" /><label style="margin-top:8px;display:block"><b>📱 Su Celular / WhatsApp *</b></label><input type="text" id="reg-celular" placeholder="Ej: 8091234567" /><label style="margin-top:8px;display:block"><b>📧 Correo (opcional)</b></label><input type="text" id="reg-correo" placeholder="su@correo.com" /></div>
-<div style="margin-top:10px;text-align:left;font-size:12px"><label><input type="checkbox" id="chk-permiso" style="width:auto;min-height:20px" checked /> Acepto instalar y que el sistema me registre automáticamente.</label></div>
+<div style="margin-top:12px;text-align:left">
+  <label><b>✍️ Su Nombre *</b></label><input type="text" id="reg-nombre" placeholder="Ej: Juan Pérez" />
+  <label style="margin-top:8px;display:block"><b>📱 Su Celular / WhatsApp *</b></label><input type="text" id="reg-celular" placeholder="Ej: 8091234567" />
+  <label style="margin-top:8px;display:block"><b>📧 Correo (opcional)</b></label><input type="text" id="reg-correo" placeholder="su@correo.com" />
+</div>
+<div style="margin-top:10px;text-align:left;font-size:12px">
+  <label><input type="checkbox" id="chk-permiso" style="width:auto;min-height:20px" checked /> Acepto instalar y que el sistema me registre automáticamente.</label>
+</div>
 <button id="btn-confirmar-instalar" class="btn-p" style="margin-top:12px;font-size:16px">✅ PERMITIR INSTALAR Y CONFIRMAR</button>
-<div style="display:flex;gap:6px;margin-top:8px"><button id="btn-instalar-pwa" class="btn-o" style="flex:1">📱 Instalar APP en Pantalla</button><button id="btn-compartir-app" class="btn-g" style="flex:1">📲 Compartir APP</button></div>
+<div style="display:flex;gap:6px;margin-top:8px">
+  <button id="btn-instalar-pwa" class="btn-o" style="flex:1">📱 Instalar APP en Pantalla</button>
+  <button id="btn-compartir-app" class="btn-g" style="flex:1">📲 Compartir APP</button>
+</div>
 <div id="instalar-msg" style="font-size:13px;margin-top:10px;font-weight:700;color:#047857"></div>
 <p style="font-size:11px;color:#64748B">Al confirmar, el sistema se auto-instala, se auto-registra y notifica al Admin por WhatsApp.</p>
 <div style="margin-top:8px;font-size:11px;color:#64748B">Link actual: <span id="link-actual" style="color:#1E3A8A;font-weight:700;word-break:break-all"></span></div>
 </div>
 <div class="creditos" style="margin-top:10px">© BASA Music — Único Creador: Lic. Pedro Anibal Baldera Rondon<br>El usuario es dueño 100% de su música.</div>
 </div>
+
 <div id="app-principal" class="hidden">
 <header style="position:sticky;top:0;z-index:30;background:#fff;color:#0F172A;border-bottom:1px solid #CBD5E1">
 <div style="max-width:1000px;margin:auto;padding:10px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
-<div><div style="font-weight:800">BASA Music FINAL — Online 100%</div><div style="font-size:12px;color:#475569">Hola, <b id="header-nombre">Usuario</b> <span id="header-estado" class="badge badge-ok">✅ ACTIVO</span></div><div id="device-info" style="font-size:11px;font-weight:700;color:#1E3A8A"></div></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap"><button id="btn-compartir-app2" class="btn-g" style="width:auto;padding:10px 12px;font-size:12px">📲 Compartir APP</button><button id="btn-cerrar" class="btn-o" style="width:auto;padding:10px 12px;font-size:12px">🚪 Salir</button></div>
+  <div>
+    <div style="font-weight:800">BASA Music FINAL — Online 100%</div>
+    <div style="font-size:12px;color:#475569">Hola, <b id="header-nombre">Usuario</b> <span id="header-estado" class="badge badge-ok">✅ ACTIVO</span></div>
+    <div id="device-info" style="font-size:11px;font-weight:700;color:#1E3A8A"></div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button id="btn-compartir-app2" class="btn-g" style="width:auto;padding:10px 12px;font-size:12px">📲 Compartir APP</button>
+    <button id="btn-cerrar" class="btn-o" style="width:auto;padding:10px 12px;font-size:12px">🚪 Salir</button>
+  </div>
 </div>
 <nav style="display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;max-width:1000px;margin:auto">
-<button data-view="view-crear" class="navbtn active">✍️ Crear Canción</button>
-<button data-view="view-video" class="navbtn">🎬 Video IA</button>
-<button data-view="view-biblioteca" class="navbtn">📚 Guardadas (<span id="badge-count">0</span>)</button>
-<button data-view="view-admin" class="navbtn">👑 Admin</button>
-<button data-view="view-perfil" class="navbtn">👤 Perfil</button>
+  <button data-view="view-crear" class="navbtn active">✍️ Crear Canción</button>
+  <button data-view="view-video" class="navbtn">🎬 Video IA</button>
+  <button data-view="view-biblioteca" class="navbtn">📚 Guardadas (<span id="badge-count">0</span>)</button>
+  <button data-view="view-admin" class="navbtn">👑 Admin</button>
+  <button data-view="view-perfil" class="navbtn">👤 Perfil</button>
 </nav>
 </header>
+
 <div style="max-width:1000px;margin:auto;padding:10px 14px">
-<div id="status-banner" class="hidden" style="background:#EFF6FF;color:#0F172A;border:1px solid #1E3A8A;border-radius:10px;padding:10px;display:flex;justify-content:space-between"><span id="status-text">Listo.</span><button id="btn-close-banner" style="background:none;border:none;text-decoration:underline;font-weight:700">Cerrar</button></div>
+<div id="status-banner" class="hidden" style="background:#EFF6FF;color:#0F172A;border:1px solid #1E3A8A;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <span id="status-text">Listo.</span>
+  <button id="btn-close-banner" style="background:none;border:none;text-decoration:underline;font-weight:700;min-height:auto;color:#0F172A">Cerrar</button>
+</div>
 <div id="aviso-vencido" class="hidden" style="background:#FEE2E2;border:2px solid #B91C1C;border-radius:12px;padding:12px;color:#991B1B;font-weight:700;margin-top:8px"></div>
-<section id="view-crear"><div class="panel"><h2 style="margin:0">✍️ Crear Con 1 Palabra, Frase o Párrafo</h2><p style="font-size:13px;color:#475569">Escriba 1 palabra, 1 frase o 1 párrafo. El sistema hace coro, letra, ritmo y video solo.</p>
-<div><label><b>✍️ Escriba Aquí</b></label><textarea id="idea-text" rows="3" placeholder="Ej: amor ... Salsa para bailar con Ariela ... Baby Shower Julius Noah"></textarea>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn-o" style="width:auto;padding:6px 10px;font-size:12px" onclick="ponerEjemplo('amor')">❤️ amor</button><button class="btn-o" style="width:auto;padding:6px 10px;font-size:12px" onclick="ponerEjemplo('Salsa moderna para bailar y gozar, Baldera y mi sobrina Ariela Baldera Acosta, salsa con mambo estilo de calle')">🎺 Salsa Ariela</button><button class="btn-o" style="width:auto;padding:6px 10px;font-size:12px" onclick="ponerEjemplo('Baby Shower Julius Noah, sus padres Flavia y Julito alegres y agradecidos, enciende la fiesta en Navidad, bendecido parto y salud en manos de Dios')">👶 Julius Noah</button></div></div>
-<div class="grid2" style="margin-top:10px"><div><label><b>🎼 Género</b></label><select id="genero-select"></select><div id="percusion-preview" style="font-size:12px;margin-top:6px"></div></div><div><label><b>🎤 Voz</b></label><select id="voz-select"><option>Voz Masculina Cálida</option><option>Voz Femenina Potente</option><option>Dúo Masculino y Femenino</option><option>Coro Festivo / Orquesta</option><option>Solo Instrumental</option></select></div></div>
-<div class="grid2" style="margin-top:10px"><div><label><b>⏱️ Duración</b></label><select id="duracion-select"><option value="15">15 seg — Reels</option><option value="30">30 seg — WhatsApp</option><option value="60" selected>60 seg — Canción corta</option><option value="120">2 min</option><option value="180">3 min — Completa</option></select></div><div><label><b>🕰️ Época</b></label><select id="epoca-select"><option>Moderno 2026</option><option>2000s</option><option>1990s</option><option>1980s</option><option>1970s</option><option>1950s</option></select></div></div>
-<div class="grid2" style="margin-top:10px"><div><label><b>🏷️ Título (Auto)</b></label><input type="text" id="titulo-sugerido" placeholder="Auto" /></div><div><label><b>✍️ Autor</b></label><input type="text" id="autor-firma" /></div></div>
-<button id="btn-crear-todo" class="btn-p" style="margin-top:10px">🚀 Crear Mi Canción — Con Coro Automático</button>
-<div class="soft" style="margin-top:10px"><div style="display:flex;justify-content:space-between"><b style="font-size:12px">🎧 Su Pista</b><button id="btn-regen-beat" class="btn-o" style="width:auto;padding:6px 10px;font-size:12px">🔄 Regenerar</button></div><audio id="main-track-player" controls playsinline style="width:100%;margin-top:6px"></audio><div id="percusion-now" style="font-size:12px;font-weight:700;color:#92400E"></div></div>
-<div style="margin-top:10px"><label style="font-size:12px"><b>Título</b></label><input type="text" id="edit-song-title" /></div>
-<div style="margin-top:10px"><label style="font-size:12px"><b>Prompt IA (Suno / Udio)</b></label><textarea id="edit-song-prompt" rows="2"></textarea></div>
-<div style="margin-top:10px"><label style="font-size:12px"><b>Letra Con Coro</b></label><textarea id="edit-song-lyrics" rows="9"></textarea></div>
-<div class="grid2" style="margin-top:10px"><button id="btn-save-song" class="btn-g">💾 Guardar Con Mi Nombre</button><button id="btn-download-bundle" class="btn-o">⬇️ Descargar WAV + TXT</button></div>
-<button id="btn-ir-video" class="btn-y" style="margin-top:8px">🎬 Crear Video Con Esta Canción →</button>
+
+<section id="view-crear"><div class="panel">
+  <h2 style="margin:0">✍️ Crear Con 1 Palabra, Frase o Párrafo</h2>
+  <p style="font-size:13px;color:#475569">Escriba 1 palabra, 1 frase o 1 párrafo. El sistema hace coro, letra, ritmo y video solo.</p>
+  <div>
+    <label><b>✍️ Escriba Aquí</b></label>
+    <textarea id="idea-text" rows="3" placeholder="Ej: amor ... Salsa para bailar con Ariela ... Baby Shower Julius Noah"></textarea>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+      <button type="button" class="btn-o" style="width:auto;padding:6px 10px;font-size:12px" onclick="ponerEjemplo('amor')">❤️ amor</button>
+      <button type="button" class="btn-o" style="width:auto;padding:6px 10px;font-size:12px" onclick="ponerEjemplo('Salsa moderna para bailar y gozar, Baldera y mi sobrina Ariela Baldera Acosta, salsa con mambo estilo de calle')">🎺 Salsa Ariela</button>
+      <button type="button" class="btn-o" style="width:auto;padding:6px 10px;font-size:12px" onclick="ponerEjemplo('Baby Shower Julius Noah, sus padres Flavia y Julito alegres y agradecidos, enciende la fiesta en Navidad, bendecido parto y salud en manos de Dios')">👶 Julius Noah</button>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div><label><b>🎼 Género</b></label><select id="genero-select"></select><div id="percusion-preview" style="font-size:12px;margin-top:6px"></div></div>
+    <div><label><b>🎤 Voz</b></label><select id="voz-select"><option>Voz Masculina Cálida</option><option>Voz Femenina Potente</option><option>Dúo Masculino y Femenino</option><option>Coro Festivo / Orquesta</option><option>Solo Instrumental</option></select></div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div><label><b>⏱️ Duración</b></label><select id="duracion-select"><option value="15">15 seg — Reels</option><option value="30">30 seg — WhatsApp</option><option value="60" selected>60 seg — Canción corta</option><option value="120">2 min</option><option value="180">3 min — Completa</option></select></div>
+    <div><label><b>🕰️ Época</b></label><select id="epoca-select"><option>Moderno 2026</option><option>2000s</option><option>1990s</option><option>1980s</option><option>1970s</option><option>1950s</option></select></div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div><label><b>🏷️ Título (Auto)</b></label><input type="text" id="titulo-sugerido" placeholder="Auto" /></div>
+    <div><label><b>✍️ Autor</b></label><input type="text" id="autor-firma" /></div>
+  </div>
+  <button id="btn-crear-todo" class="btn-p" style="margin-top:10px">🚀 Crear Mi Canción — Con Coro Automático</button>
+  <div class="soft" style="margin-top:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px">🎧 Su Pista</b><button id="btn-regen-beat" class="btn-o" style="width:auto;padding:6px 10px;font-size:12px">🔄 Regenerar</button></div>
+    <audio id="main-track-player" controls playsinline style="width:100%;margin-top:6px"></audio>
+    <div id="percusion-now" style="font-size:12px;font-weight:700;color:#92400E"></div>
+  </div>
+  <div style="margin-top:10px"><label style="font-size:12px"><b>Título</b></label><input type="text" id="edit-song-title" /></div>
+  <div style="margin-top:10px"><label style="font-size:12px"><b>Prompt IA (Suno / Udio)</b></label><textarea id="edit-song-prompt" rows="2"></textarea></div>
+  <div style="margin-top:10px"><label style="font-size:12px"><b>Letra Con Coro</b></label><textarea id="edit-song-lyrics" rows="9"></textarea></div>
+  <div class="grid2" style="margin-top:10px">
+    <button id="btn-save-song" class="btn-g">💾 Guardar Con Mi Nombre</button>
+    <button id="btn-download-bundle" class="btn-o">⬇️ Descargar WAV + TXT</button>
+  </div>
+  <button id="btn-ir-video" class="btn-y" style="margin-top:8px;width:100%">🎬 Crear Video Con Esta Canción →</button>
 </div></section>
-<section id="view-video" class="hidden"><div class="panel"><h2 style="margin:0">🎬 Video Con IA — Foto + Ambiente + Baile</h2><div class="grid2" style="margin-top:10px"><div class="soft"><b>📸 Foto del Artista</b><input type="file" id="foto-artista" accept="image/*" /><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><img id="foto-preview" class="foto-preview" style="display:none" /><div id="foto-nombre" style="font-size:12px">Sin foto — Avatar animado</div></div><button id="btn-quitar-foto" class="btn-o" style="margin-top:6px;width:auto;padding:6px 10px;font-size:12px">Quitar Foto</button></div><div class="soft"><b>🏟️ Ambiente</b><select id="ambiente-select" style="margin-top:6px"><option value="salon">💃 Salón de Baile</option><option value="estadio">🏟️ Estadio Lleno</option><option value="playa">🏖️ Playa</option><option value="campo">🌾 Campo Dominicano</option><option value="iglesia">⛪ Iglesia</option><option value="teatro">🎭 Teatro</option><option value="calle">🏙️ Calle de RD</option><option value="estudio">🎙️ Estudio</option><option value="casa">🏠 Casa Familiar</option></select><label style="margin-top:8px;display:block"><b>👥 ¿Cuántos?</b></label><select id="cantidad-select"><option>Solo — 1 persona</option><option>Dúo — 2 personas</option><option>Orquesta — 5+ músicos</option><option>Coro — Coro completo</option></select></div></div><div class="soft" style="margin-top:10px"><b>💃 Baile Según Género</b><div id="baile-info" style="font-size:13px;margin-top:6px;background:#FFFBEB;padding:8px;border-radius:8px"></div></div><div style="margin-top:10px"><canvas id="video-canvas" width="720" height="400"></canvas></div><div class="grid2" style="margin-top:10px"><button id="btn-generar-video" class="btn-p">🎬 Generar Video</button><button id="btn-descargar-video" class="btn-g">⬇️ Descargar Video Con Mi Nombre</button></div><div class="soft" style="margin-top:10px"><video id="video-player" controls playsinline style="width:100%;background:#000;border-radius:8px"></video><div id="ia-video-guion" style="font-size:12px;background:#EFF6FF;padding:8px;border-radius:8px;margin-top:6px"></div></div></div></section>
-<section id="view-biblioteca" class="hidden"><div class="panel"><h3 style="margin:0">📚 Mi Biblioteca</h3><div class="grid2" style="margin-top:10px"><input type="text" id="lib-search" placeholder="Buscar..." /><select id="lib-filter-genre"><option value="Todos">Todos</option></select></div><div id="library-list" style="margin-top:10px"></div></div></section>
-<section id="view-admin" class="hidden"><div class="panel"><h2 style="margin:0">👑 Admin — Solo Lic. Pedro Baldera</h2><p style="font-size:12px;color:#475569">Usted decide todo: Gratis, 7 días o Mensualidad. Usted aprueba usuarios.</p><div class="soft"><b>📱 Número Oficial Para Notificaciones WhatsApp</b><input type="text" id="admin-whatsapp" value="18297717390" /></div><div class="soft" style="margin-top:10px"><b>💰 ¿Cómo Quiere Cobrar?</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn-o" style="flex:1" onclick="setModoCobro('GRATIS')">🆓 GRATIS</button><button class="btn-y" style="flex:1" onclick="setModoCobro('TRIAL_7')">🎁 7 DÍAS GRATIS</button><button class="btn-p" style="flex:1" onclick="setModoCobro('MENSUAL')">💳 MENSUALIDAD</button></div><div style="margin-top:8px"><label><b>💵 Precio Mensual</b></label><input type="text" id="admin-precio" value="RD$ 500 / mes" /></div><div id="modo-actual" style="font-size:13px;font-weight:700;margin-top:8px"></div></div><div class="soft" style="margin-top:10px"><b>👥 Usuarios Registrados — Usted Aprueba</b><div id="lista-usuarios" style="margin-top:8px"></div></div><div class="soft" style="margin-top:10px"><b>🔐 Permisos Generales</b><div style="font-size:13px;margin-top:6px"><label><input type="checkbox" id="perm-publico-crear" checked style="width:auto" /> Público puede Crear Canción</label><br><label><input type="checkbox" id="perm-publico-video" style="width:auto" /> Público puede Crear Video</label><br><label><input type="checkbox" id="perm-publico-descargar" checked style="width:auto" /> Público puede Descargar</label><br><label><input type="checkbox" id="perm-colab-full" checked style="width:auto" /> Colaboradores tienen Permiso FULL</label></div><button id="btn-guardar-permisos" class="btn-g" style="margin-top:8px">💾 Guardar Permisos</button></div></div></section>
-<section id="view-perfil" class="hidden"><div class="panel"><h2 style="margin:0">👤 Mi Perfil</h2><div class="grid2" style="margin-top:10px"><div><label><b>✍️ Nombre</b></label><input type="text" id="mi-nombre" /></div><div><label><b>📱 Celular</b></label><input type="text" id="mi-celular" /></div><div><label><b>📧 Correo</b></label><input type="text" id="mi-correo" /></div><div><label><b>© Firma</b></label><input type="text" id="mi-firma" /></div></div><button id="btn-guardar-perfil" class="btn-g" style="margin-top:10px">💾 Guardar Mi Perfil</button><div id="certificado-box" class="hidden" style="margin-top:10px;background:#FFFBEB;border:1px solid #F59E0B;border-radius:12px;padding:12px;font-size:13px"></div><button id="btn-ver-certificado" class="btn-o" style="margin-top:8px">📜 Ver Mi Certificado</button><button id="btn-cerrar-sesion" class="btn-r" style="margin-top:8px">🚪 Cerrar Sesión / Cambiar Usuario</button></div></section>
+
+<section id="view-video" class="hidden"><div class="panel">
+  <h2 style="margin:0">🎬 Video Con IA — Foto + Ambiente + Baile</h2>
+  <div class="grid2" style="margin-top:10px">
+    <div class="soft">
+      <b>📸 Foto del Artista</b><input type="file" id="foto-artista" accept="image/*" />
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center"><img id="foto-preview" class="foto-preview" style="display:none" /><div id="foto-nombre" style="font-size:12px">Sin foto — Avatar animado</div></div>
+      <button id="btn-quitar-foto" class="btn-o" style="margin-top:6px;width:auto;padding:6px 10px;font-size:12px">Quitar Foto</button>
+    </div>
+    <div class="soft">
+      <b>🏟️ Ambiente</b>
+      <select id="ambiente-select" style="margin-top:6px"><option value="salon">💃 Salón de Baile</option><option value="estadio">🏟️ Estadio Lleno</option><option value="playa">🏖️ Playa</option><option value="campo">🌾 Campo Dominicano</option><option value="iglesia">⛪ Iglesia</option><option value="teatro">🎭 Teatro</option><option value="calle">🏙️ Calle de RD</option><option value="estudio">🎙️ Estudio</option><option value="casa">🏠 Casa Familiar</option></select>
+      <label style="margin-top:8px;display:block"><b>👥 ¿Cuántos?</b></label>
+      <select id="cantidad-select"><option>Solo — 1 persona</option><option>Dúo — 2 personas</option><option>Orquesta — 5+ músicos</option><option>Coro — Coro completo</option></select>
+    </div>
+  </div>
+  <div class="soft" style="margin-top:10px"><b>💃 Baile Según Género</b><div id="baile-info" style="font-size:13px;margin-top:6px;background:#FFFBEB;padding:8px;border-radius:8px"></div></div>
+  <div style="margin-top:10px"><canvas id="video-canvas" width="720" height="400"></canvas></div>
+  <div class="grid2" style="margin-top:10px"><button id="btn-generar-video" class="btn-p">🎬 Generar Video</button><button id="btn-descargar-video" class="btn-g">⬇️ Descargar Video Con Mi Nombre</button></div>
+  <div class="soft" style="margin-top:10px"><video id="video-player" controls playsinline style="width:100%;background:#000;border-radius:8px"></video><div id="ia-video-guion" style="font-size:12px;background:#EFF6FF;padding:8px;border-radius:8px;margin-top:6px"></div></div>
+</div></section>
+
+<section id="view-biblioteca" class="hidden"><div class="panel">
+  <h3 style="margin:0">📚 Mi Biblioteca</h3>
+  <div class="grid2" style="margin-top:10px"><input type="text" id="lib-search" placeholder="Buscar..." /><select id="lib-filter-genre"><option value="Todos">Todos</option></select></div>
+  <div id="library-list" style="margin-top:10px"></div>
+</div></section>
+
+<section id="view-admin" class="hidden"><div class="panel">
+  <h2 style="margin:0">👑 Admin — Solo Lic. Pedro Baldera</h2>
+  <p style="font-size:12px;color:#475569">Usted decide todo: Gratis, 7 días o Mensualidad. Usted aprueba o bloquea usuarios.</p>
+  <div class="soft"><b>📱 Número Oficial Para Notificaciones WhatsApp</b><input type="text" id="admin-whatsapp" value="18297717390" /></div>
+  <div class="soft" style="margin-top:10px">
+    <b>💰 ¿Cómo Quiere Cobrar?</b>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button type="button" class="btn-o" style="flex:1" onclick="setModoCobro('GRATIS')">🆓 GRATIS</button>
+      <button type="button" class="btn-y" style="flex:1" onclick="setModoCobro('TRIAL_7')">🎁 7 DÍAS GRATIS</button>
+      <button type="button" class="btn-p" style="flex:1" onclick="setModoCobro('MENSUAL')">💳 MENSUALIDAD</button>
+    </div>
+    <div style="margin-top:8px"><label><b>💵 Precio Mensual</b></label><input type="text" id="admin-precio" value="RD$ 500 / mes" /></div>
+    <div id="modo-actual" style="font-size:13px;font-weight:700;margin-top:8px"></div>
+  </div>
+  <div class="soft" style="margin-top:10px"><b>👥 Usuarios Registrados — Usted Aprueba</b><div id="lista-usuarios" style="margin-top:8px"></div></div>
+  <div class="soft" style="margin-top:10px">
+    <b>🔐 Permisos Generales</b>
+    <div style="font-size:13px;margin-top:6px">
+      <label><input type="checkbox" id="perm-publico-crear" checked style="width:auto" /> Público puede Crear Canción</label><br>
+      <label><input type="checkbox" id="perm-publico-video" style="width:auto" /> Público puede Crear Video</label><br>
+      <label><input type="checkbox" id="perm-publico-descargar" checked style="width:auto" /> Público puede Descargar</label><br>
+      <label><input type="checkbox" id="perm-colab-full" checked style="width:auto" /> Colaboradores tienen Permiso FULL</label>
+    </div>
+    <button id="btn-guardar-permisos" class="btn-g" style="margin-top:8px;width:100%">💾 Guardar Permisos</button>
+  </div>
+</div></section>
+
+<section id="view-perfil" class="hidden"><div class="panel">
+  <h2 style="margin:0">👤 Mi Perfil</h2>
+  <div class="grid2" style="margin-top:10px">
+    <div><label><b>✍️ Nombre</b></label><input type="text" id="mi-nombre" /></div>
+    <div><label><b>📱 Celular</b></label><input type="text" id="mi-celular" /></div>
+    <div><label><b>📧 Correo</b></label><input type="text" id="mi-correo" /></div>
+    <div><label><b>© Firma</b></label><input type="text" id="mi-firma" /></div>
+  </div>
+  <button id="btn-guardar-perfil" class="btn-g" style="margin-top:10px;width:100%">💾 Guardar Mi Perfil</button>
+  <div id="certificado-box" class="hidden" style="margin-top:10px;background:#FFFBEB;border:1px solid #F59E0B;border-radius:12px;padding:12px;font-size:13px"></div>
+  <button id="btn-ver-certificado" class="btn-o" style="margin-top:8px;width:100%">📜 Ver Mi Certificado</button>
+  <button id="btn-cerrar-sesion" class="btn-r" style="margin-top:8px;width:100%">🚪 Cerrar Sesión / Cambiar Usuario</button>
+</div></section>
+
 <div class="creditos" style="margin-top:12px">👑 <b>SISTEMA BASA Music FINAL — Online 100%</b><br><b>Único Creador: Lic. Pedro Anibal Baldera Rondon</b><br>Baldera Santos &amp; Asociados • © 2026</div>
 </div>
 </div>
+
 <nav style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #CBD5E1;display:grid;grid-template-columns:repeat(5,1fr);z-index:30;padding-bottom:env(safe-area-inset-bottom)">
-<button data-view="view-crear" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">✍️<br>Crear</button>
-<button data-view="view-video" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">🎬<br>Video</button>
-<button data-view="view-biblioteca" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">📚<br>Guardadas</button>
-<button data-view="view-admin" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">👑<br>Admin</button>
-<button data-view="view-perfil" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">👤<br>Perfil</button>
+  <button data-view="view-crear" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">✍️<br>Crear</button>
+  <button data-view="view-video" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">🎬<br>Video</button>
+  <button data-view="view-biblioteca" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">📚<br>Guardadas</button>
+  <button data-view="view-admin" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">👑<br>Admin</button>
+  <button data-view="view-perfil" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">👤<br>Perfil</button>
 </nav>
+
 <script>
-// ✅ DESAMARRADO - No depende del nombre del repo, funciona en cualquier link
 const SITE_URL = window.location.origin + window.location.pathname;
 document.getElementById("link-actual").textContent = SITE_URL;
-var CONFIG_ADMIN=JSON.parse(localStorage.getItem("basa_admin_config")||'{"whatsapp":"18297717390","modo":"TRIAL_7","precio":"RD$ 500 / mes","perm_publico_crear":true,"perm_publico_video":false,"perm_publico_descargar":true,"perm_colab_full":true}');
-var ADMIN_WHATSAPP=CONFIG_ADMIN.whatsapp||"18297717390";
-var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
-var isAndroid=/Android/.test(navigator.userAgent);
-var elDev=document.getElementById("device-info"); if(elDev){elDev.textContent=isIOS?"🍎 iPhone — Online":isAndroid?"🤖 Android — Online":"💻 PC / Tablet — Online 100%";}
-function showBanner(m,e){var b=document.getElementById("status-banner");document.getElementById("status-text").textContent=m;b.style.background=e?"#FEF2F2":"#EFF6FF";b.classList.remove("hidden");}
-document.getElementById("btn-close-banner").addEventListener("click",function(){document.getElementById("status-banner").classList.add("hidden");});
-function getUsuarioActual(){try{return JSON.parse(localStorage.getItem("basa_usuario_actual")||"null")}catch(e){return null}}
-function getMiNombre(){var p=JSON.parse(localStorage.getItem("basa_perfil")||"{}");return p.nombre||document.getElementById("mi-nombre").value.trim()||document.getElementById("autor-firma").value.trim()||"Artista Independiente";}
-function getMiFirma(){var p=JSON.parse(localStorage.getItem("basa_perfil")||"{}");return p.firma||("© "+getMiNombre()+" — Todos los derechos reservados");}
-function getCreditos(){return "Sistema: BASA Music FINAL\nÚnico Creador: Lic. Pedro Anibal Baldera Rondon\nAutor: "+getMiNombre()+"\n"+getMiFirma();}
-function verificarAcceso(){var u=getUsuarioActual();if(!u)return false;if(CONFIG_ADMIN.modo==="GRATIS")return true;if(u.aprobado_por_admin)return true;if(CONFIG_ADMIN.modo==="TRIAL_7"){var dias=(Date.now()-new Date(u.fecha_instalacion).getTime())/(1000*60*60*24);if(dias<=7)return true;var av=document.getElementById("aviso-vencido");av.classList.remove("hidden");av.innerHTML="⏰ Su prueba de 7 días venció. Pida activación al Admin. Precio: "+CONFIG_ADMIN.precio+" <button onclick=\"pedirActivacion()\" style=\"background:#B91C1C;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-top:6px\">📲 Pedir Activación por WhatsApp</button>";return false;}if(CONFIG_ADMIN.modo==="MENSUAL"){return !!u.pagado;}return true;}
-function pedirActivacion(){var u=getUsuarioActual();var msg="Hola Lic. Pedro, soy "+(u?u.nombre:"")+" ("+(u?u.celular:"")+"). Mi prueba venció. Quiero activación. Modo: "+CONFIG_ADMIN.modo+" - Precio: "+CONFIG_ADMIN.precio;window.open("https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");}
-document.getElementById("btn-confirmar-instalar").addEventListener("click",function(){var nombre=document.getElementById("reg-nombre").value.trim();var celular=document.getElementById("reg-celular").value.trim();var correo=document.getElementById("reg-correo").value.trim();if(!nombre||!celular){document.getElementById("instalar-msg").textContent="⚠️ Escriba su nombre y celular primero.";document.getElementById("instalar-msg").style.color="#B91C1C";return;}var usuario={nombre:nombre,celular:celular,correo:correo,fecha_instalacion:new Date().toISOString(),aprobado_por_admin:false,pagado:false,rol:"PUBLICO"};if(celular.replace(/\D/g,"").slice(-8)===ADMIN_WHATSAPP.slice(-8)){usuario.rol="ADMIN";usuario.aprobado_por_admin=true;}localStorage.setItem("basa_usuario_actual",JSON.stringify(usuario));var lista=JSON.parse(localStorage.getItem("basa_usuarios_lista")||"[]");lista.unshift(usuario);localStorage.setItem("basa_usuarios_lista",JSON.stringify(lista));localStorage.setItem("basa_perfil",JSON.stringify({nombre:nombre,celular:celular,correo:correo,firma:"© "+nombre+" — Todos los derechos reservados"}));document.getElementById("instalar-msg").textContent="✅ ¡Instalado! Bienvenido "+nombre+". Entrando...";var msgAdmin="🔔 NUEVO USUARIO BASA Music\n\nNombre: "+nombre+"\nCelular: "+celular+"\nCorreo: "+(correo||"—")+"\nFecha: "+new Date().toLocaleString()+"\nModo: "+CONFIG_ADMIN.modo;setTimeout(function(){window.open("https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(msgAdmin),"_blank");},600);setTimeout(function(){mostrarApp();},1000);});
-function mostrarApp(){document.getElementById("pantalla-instalar").classList.add("hidden");document.getElementById("app-principal").classList.remove("hidden");var u=getUsuarioActual();if(u){document.getElementById("header-nombre").textContent=u.nombre;document.getElementById("mi-nombre").value=u.nombre;document.getElementById("mi-celular").value=u.celular;document.getElementById("mi-correo").value=u.correo||"";document.getElementById("autor-firma").value=u.nombre;}var acceso=verificarAcceso();var est=document.getElementById("header-estado");if(CONFIG_ADMIN.modo==="GRATIS"){est.textContent="GRATIS";est.className="badge badge-ok";}else if(CONFIG_ADMIN.modo==="TRIAL_7"){est.textContent=acceso?"PRUEBA 7 DÍAS":"VENCIDO";est.className="badge "+(acceso?"badge-trial":"badge-block");}else{est.textContent="MENSUAL "+CONFIG_ADMIN.precio;est.className="badge badge-trial";}cargarAdmin();initGenre();updateBadge();showBanner("✅ Bienvenido "+(u?u.nombre:"")+" — Sistema Online 100%");}
-if(getUsuarioActual()){document.getElementById("pantalla-instalar").classList.add("hidden");document.getElementById("app-principal").classList.remove("hidden");}
-document.getElementById("btn-cerrar-sesion").addEventListener("click",function(){if(confirm("¿Cambiar de usuario?")){localStorage.removeItem("basa_usuario_actual");location.reload();}});
-document.getElementById("btn-cerrar").addEventListener("click",function(){if(confirm("¿Salir y cambiar de usuario?")){localStorage.removeItem("basa_usuario_actual");location.reload();}});
-function compartirApp(){var texto="🎵 ¡Descarga BASA Music FINAL! — Creado por Lic. Pedro Anibal Baldera Rondon\n\nCrea canciones con 1 palabra, video con tu foto, ritmo y percusión correcta.\n\n👉 Abre aquí e instala:\n"+SITE_URL+"\n\nSolo pon tu nombre, confirma instalar y listo. Gratis por 7 días.";if(navigator.share){navigator.share({title:"BASA Music FINAL",text:texto,url:SITE_URL}).catch(function(){window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");});}else{window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");}var m=document.getElementById("instalar-msg");if(m)m.textContent="✅ Compartir abierto. Elija WhatsApp y envíe.";}
-document.getElementById("btn-compartir-app").addEventListener("click",compartirApp);
-document.getElementById("btn-compartir-app2").addEventListener("click",compartirApp);
-var deferredPrompt=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;});
-document.getElementById("btn-instalar-pwa").addEventListener("click",async function(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;if(r.outcome==="accepted")document.getElementById("instalar-msg").textContent="✅ APP instalada en su pantalla.";}else{if(isIOS){alert("iPhone: Pulse Compartir ⬆️ abajo > Agregar a pantalla de inicio");}else{alert("Android: Pulse los 3 puntitos ⋮ arriba > Instalar app / Agregar a pantalla principal");}document.getElementById("instalar-msg").textContent="📱 Siga los pasos para instalar. Ya está online.";}});
-function setModoCobro(modo){CONFIG_ADMIN.modo=modo;CONFIG_ADMIN.precio=document.getElementById("admin-precio").value;localStorage.setItem("basa_admin_config",JSON.stringify(CONFIG_ADMIN));cargarAdmin();showBanner("✅ Modo cambiado a: "+modo);}
-function cargarAdmin(){document.getElementById("admin-whatsapp").value=CONFIG_ADMIN.whatsapp;document.getElementById("admin-precio").value=CONFIG_ADMIN.precio;document.getElementById("modo-actual").textContent="Modo actual: "+CONFIG_ADMIN.modo+" — Precio: "+CONFIG_ADMIN.precio+" — WhatsApp: "+CONFIG_ADMIN.whatsapp;document.getElementById("perm-publico-crear").checked=CONFIG_ADMIN.perm_publico_crear;document.getElementById("perm-publico-video").checked=CONFIG_ADMIN.perm_publico_video;document.getElementById("perm-publico-descargar").checked=CONFIG_ADMIN.perm_publico_descargar;document.getElementById("perm-colab-full").checked=CONFIG_ADMIN.perm_colab_full;var lista=JSON.parse(localStorage.getItem("basa_usuarios_lista")||"[]");var el=document.getElementById("lista-usuarios");el.innerHTML="";if(!lista.length)el.innerHTML="<p style='font-size:12px'>No hay usuarios aún.</p>";lista.forEach(function(u,i){var d=document.createElement("div");d.style.cssText="border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin-top:6px;font-size:13px";d.innerHTML="<b>"+escapeHtml(u.nombre)+"</b> • "+escapeHtml(u.celular)+" • "+(u.aprobado_por_admin?"✅ Aprobado":"⏳ Pendiente")+"<br><button onclick=\"aprobarUsuario("+i+")\" style=\"background:#047857;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;margin-top:4px\">✅ Aprobar Full</button> <button onclick=\"hacerColaborador("+i+")\" style=\"background:#1E3A8A;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700\">👥 Colaborador</button> <button onclick=\"eliminarUsuario("+i+")\" style=\"background:#B91C1C;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700\">🗑️ Bloquear</button>";el.appendChild(d);});}
-function aprobarUsuario(i){var l=JSON.parse(localStorage.getItem("basa_usuarios_lista")||"[]");l[i].aprobado_por_admin=true;l[i].pagado=true;localStorage.setItem("basa_usuarios_lista",JSON.stringify(l));cargarAdmin();showBanner("✅ "+l[i].nombre+" aprobado.");}
-function hacerColaborador(i){var l=JSON.parse(localStorage.getItem("basa_usuarios_lista")||"[]");l[i].rol="COLABORADOR";l[i].aprobado_por_admin=true;localStorage.setItem("basa_usuarios_lista",JSON.stringify(l));cargarAdmin();showBanner("👥 "+l[i].nombre+" ahora es Colaborador Full.");}
-function eliminarUsuario(i){if(!confirm("¿Bloquear este usuario?"))return;var l=JSON.parse(localStorage.getItem("basa_usuarios_lista")||"[]");l.splice(i,1);localStorage.setItem("basa_usuarios_lista",JSON.stringify(l));cargarAdmin();}
-document.getElementById("admin-whatsapp").addEventListener("change",function(e){CONFIG_ADMIN.whatsapp=e.target.value.replace(/\D/g,"");ADMIN_WHATSAPP=CONFIG_ADMIN.whatsapp;localStorage.setItem("basa_admin_config",JSON.stringify(CONFIG_ADMIN));showBanner("✅ WhatsApp oficial: "+CONFIG_ADMIN.whatsapp);});
-document.getElementById("btn-guardar-permisos").addEventListener("click",function(){CONFIG_ADMIN.perm_publico_crear=document.getElementById("perm-publico-crear").checked;CONFIG_ADMIN.perm_publico_video=document.getElementById("perm-publico-video").checked;CONFIG_ADMIN.perm_publico_descargar=document.getElementById("perm-publico-descargar").checked;CONFIG_ADMIN.perm_colab_full=document.getElementById("perm-colab-full").checked;localStorage.setItem("basa_admin_config",JSON.stringify(CONFIG_ADMIN));showBanner("✅ Permisos guardados.");});
-document.getElementById("btn-guardar-perfil").addEventListener("click",function(){var p={nombre:document.getElementById("mi-nombre").value.trim(),celular:document.getElementById("mi-celular").value.trim(),correo:document.getElementById("mi-correo").value.trim(),firma:document.getElementById("mi-firma").value.trim()||("© "+document.getElementById("mi-nombre").value.trim())};localStorage.setItem("basa_perfil",JSON.stringify(p));document.getElementById("autor-firma").value=p.nombre;document.getElementById("header-nombre").textContent=p.nombre;showBanner("✅ Perfil guardado: "+p.nombre);});
-document.getElementById("btn-ver-certificado").addEventListener("click",function(){var p=JSON.parse(localStorage.getItem("basa_perfil")||"{}");var box=document.getElementById("certificado-box");box.classList.remove("hidden");box.innerHTML="<b>📜 CERTIFICADO</b><br>Yo, <b>"+escapeHtml(p.nombre||"")+"</b>, dueño 100% de mi música.<br>Sistema: BASA Music — Único Creador: Lic. Pedro Anibal Baldera Rondon";});
-var CATALOGO={
-"Merengue Típico / Perico Ripiao":{bpm:148,scale:[293.66,329.63,369.99,392,440,493.88,554.37,587.33],instruments:"Acordeón, güira, tambora",styleEn:"Perico Ripiao",percusion:{nombre:"Tambora + Güira",patron:"Tambora Tum-Pa",kick:[0,4,8,12],snare:[2,6,10,14]},baile:"💃 Baila como Orquesta Típica: Zapateo rápido, giros, tambora marcando."},
-"Merengue de Orquesta":{bpm:136,scale:[261.63,293.66,329.63,349.23,392,440,493.88,523.25],instruments:"Trompetas, sax, tambora",styleEn:"Merengue orchestra",percusion:{nombre:"Tambora + Güira + Congas",patron:"Tambora + Conga",kick:[0,4,8,12],snare:[4,12]},baile:"🎺 Orquesta completa bailando, coreografía de salón."},
-"Bachata Romántica / Tradicional":{bpm:124,scale:[220,246.94,261.63,293.66,329.63,349.23,392,440],instruments:"Requinto, bongó, güira",styleEn:"Bachata",percusion:{nombre:"Bongó + Güira",patron:"Bongó Pa-Tum",kick:[0,8],snare:[4,12]},baile:"💕 Baila pegado romántico, pareja abrazada, pasos suaves."},
-"Salsa Dura / Romántica":{bpm:102,scale:[392,440,466.16,523.25,587.33,622.25,698.46,783.99],instruments:"Piano, timbales, congas, trompetas",styleEn:"Salsa",percusion:{nombre:"Clave 2-3 + Congas",patron:"Clave",kick:[0,6,10],snare:[4,12,15]},baile:"🔥 Salsa en pareja, vueltas rápidas, mambo de calle."},
-"Balada Pop / Sinfónica":{bpm:76,scale:[261.63,293.66,329.63,349.23,392,440,493.88,523.25],instruments:"Piano, cuerdas",styleEn:"Pop Ballad",percusion:{nombre:"Batería Suave",patron:"Kick 1",kick:[0],snare:[8]},baile:"💔 Canta balada con sentimiento, mano en pecho, piano atrás."},
-"Gospel / Adoración":{bpm:74,scale:[392,440,493.88,523.25,587.33,659.25,739.99,783.99],instruments:"Piano, Hammond, coros",styleEn:"Gospel",percusion:{nombre:"Batería Gospel + Pandereta",patron:"Pandereta",kick:[0,8],snare:[4,12]},baile:"🙏 Adoración: Manos levantadas, coro atrás, respeto."},
-"Dembow Dominicano / Urbano":{bpm:118,scale:[369.99,415.30,440,493.88,554.37,587.33,659.25,739.99],instruments:"Beat Dembow, 808",styleEn:"Dembow",percusion:{nombre:"Kick Dembow + 808",patron:"Kick 0,6,8,14",kick:[0,6,8,14],snare:[3,7,11,15]},baile:"🔥 Baila dembow urbano, cadera, barrio, estadio."}
+
+var DEFAULT_CONFIG = {
+  whatsapp: "18297717390",
+  modo: "TRIAL_7",
+  precio: "RD$ 500 / mes",
+  perm_publico_crear: true,
+  perm_publico_video: false,
+  perm_publico_descargar: true,
+  perm_colab_full: true
 };
-var STORAGE_KEY="basa_final_v1";
-var currentAudioUrl="",currentAudioBlob=null,fotoImg=null,videoRecorder=null,videoChunks=[],videoBlob=null,animFrame=null,audioUnlocked=false;
-function getSongs(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return[]}}
-function saveSongs(l){localStorage.setItem(STORAGE_KEY,JSON.stringify(l));updateBadge();}
-function updateBadge(){var el=document.getElementById("badge-count");if(el)el.textContent=getSongs().length;}
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
-function switchView(id){["view-crear","view-video","view-biblioteca","view-admin","view-perfil"].forEach(function(v){document.getElementById(v).classList.toggle("hidden",v!==id);});document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===id);});if(id==="view-biblioteca")renderLibrary();if(id==="view-admin")cargarAdmin();window.scrollTo(0,0);}
-document.querySelectorAll("[data-view]").forEach(function(b){b.addEventListener("click",function(){var vid=b.getAttribute("data-view");if(!verificarAcceso()&&vid!=="view-admin"&&vid!=="view-perfil"){showBanner("Su prueba venció. Pida activación al Admin.",true);return;}switchView(vid);});});
-function ponerEjemplo(t){document.getElementById("idea-text").value=t;showBanner("Ejemplo puesto. Elija género y pulse Crear.");}
-function unlockAudio(){if(audioUnlocked)return;try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){var ctx=new AC();if(ctx.state==="suspended")ctx.resume();var o=ctx.createOscillator();var g=ctx.createGain();g.gain.value=0;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.01)}audioUnlocked=true}catch(e){}}
-document.addEventListener("touchstart",unlockAudio,{passive:true});document.addEventListener("click",unlockAudio,{passive:true});
-function initGenre(){var g=document.getElementById("genero-select"),f=document.getElementById("lib-filter-genre");if(!g)return;g.innerHTML="";f.innerHTML='<option value="Todos">Todos</option>';Object.keys(CATALOGO).forEach(function(gen){g.add(new Option(gen,gen));f.add(new Option(gen,gen));});g.addEventListener("change",function(){showPerc();updateBaile();});showPerc();updateBaile();}
-function showPerc(){var gen=document.getElementById("genero-select").value;var info=CATALOGO[gen];if(!info)return;document.getElementById("percusion-preview").innerHTML='<div class="soft"><b>🥁 '+info.percusion.nombre+'</b><br><span style="font-size:11px">'+info.percusion.patron+'</span></div>';var pn=document.getElementById("percusion-now");if(pn)pn.textContent="🥁 "+info.percusion.nombre+" — "+info.percusion.patron;}
-function updateBaile(){var gen=document.getElementById("genero-select").value;var info=CATALOGO[gen];if(info&&document.getElementById("baile-info"))document.getElementById("baile-info").textContent=info.baile;}
-function buildFree(idea,genre,voice,titleSug,author){var meta=CATALOGO[genre];var epoca=document.getElementById("epoca-select").value;var dur=document.getElementById("duracion-select").value;var clean=idea.trim();var title=titleSug.trim()||(clean.split(/\s+/).slice(0,4).join(" ")||"Canción Libre");var prompt="["+genre+"] | [Style: "+meta.styleEn+"] | [Tempo: "+meta.bpm+" BPM] | [Vocals: "+voice+"] | [Instruments: "+meta.instruments+"] | [Percusión: "+meta.percusion.nombre+"] | [Época: "+epoca+"] | [Duración: "+dur+"s] | [Concept: "+clean+"] | [Autor: "+author+"]";var lyrics="[Intro - "+meta.instruments+" - Época "+epoca+"]\n[Verso 1]\nHoy nace una historia desde el corazón,\n"+clean+",\nes la chispa viva que nos da identidad.\n\n[Coro — Se Repite]\n¡Que suene este "+genre+"!\n"+clean+",\nhecho melodía, verso y canción.\n¡Que suene, que suene!\n"+clean+" para siempre.\n\n[Verso 2]\nLo que se construye con entrega real\nqueda en la memoria de quien sabe amar,\n"+clean+" nos une,\ncon ritmo y con paz.\n\n[Puente - "+meta.percusion.nombre+"]\nArreglo con "+meta.instruments+"\n\n[Coro Final — Todos Cantan]\n¡Que suene este "+genre+"!\n"+clean+",\nhecho melodía, verso y canción.\n\n[Outro - "+author+" - "+epoca+"]\n"+getMiFirma();return{title:title,bpm:meta.bpm,prompt:prompt,lyrics:lyrics};}
-function synthesizeBeatWavBlob(opt){opt=opt||{};var genre=opt.genre||document.getElementById("genero-select").value;var bpm=Number(opt.bpm||136);var duration=Number(opt.duration||20);var meta=CATALOGO[genre];var scale=meta.scale;var sr=22050;var total=Math.floor(sr*duration);var buf=new ArrayBuffer(44+total*2);var v=new DataView(buf);var ws=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};ws(0,"RIFF");v.setUint32(4,36+total*2,true);ws(8,"WAVE");ws(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,total*2,true);var stepDur=60/bpm/4;var leadPat=[0,-1,2,4,5,-1,4,2,3,-1,5,7,5,-1,4,2];var bassPat=[0,0,4,0,3,0,4,0];var seed=1337;var noise=function(){seed=(seed*1664525+1013904223)%4294967296;return(seed/2147483648)-1};var lp=0;var kickSteps=meta.percusion.kick,snareSteps=meta.percusion.snare;for(var i=0;i<total;i++){var t=i/sr;var step=Math.floor(t/stepDur);var local=t-step*stepDur;var s16=step%16;var lead=0;var ni=leadPat[s16];if(ni>=0){var f=scale[ni%scale.length];lead=0.22*Math.exp(-6.5*local)*Math.sin(2*Math.PI*f*t)}var bass=0;var bi=bassPat[Math.floor((step%32)/4)%bassPat.length];if(bi>=0){var bf=scale[bi%scale.length]*0.5;bass=0.30*Math.exp(-4.2*local)*Math.sin(2*Math.PI*bf*t)}var perc=0;var n=noise();if(kickSteps.indexOf(s16)>=0){var ke=Math.exp(-15*local);var pd=115*Math.exp(-24*local)+46;perc+=0.42*ke*Math.sin(2*Math.PI*pd*local)}if(snareSteps.indexOf(s16)>=0){var se=Math.exp(-18*local);perc+=0.22*se*Math.sin(2*Math.PI*185*local)+0.28*se*n}var raw=(lead*0.85)+(bass*0.8)+(perc*0.8);lp=lp+0.45*(raw-lp);var fin=Math.max(-1,Math.min(1,0.75*raw+0.25*lp));v.setInt16(44+i*2,fin*32767,true)}return new Blob([buf],{type:"audio/wav"});}
-function updateMain(o){unlockAudio();var b=synthesizeBeatWavBlob(o);currentAudioBlob=b;if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=URL.createObjectURL(b);document.getElementById("main-track-player").src=currentAudioUrl;}
-function triggerDownload(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
-document.getElementById("btn-crear-todo").addEventListener("click",function(){unlockAudio();if(!verificarAcceso()){showBanner("Su prueba venció. Pida activación.",true);return;}if(!CONFIG_ADMIN.perm_publico_crear&&getUsuarioActual()&&getUsuarioActual().rol==="PUBLICO"){showBanner("El Admin no permitió crear al público.",true);return;}var idea=document.getElementById("idea-text").value;if(!idea.trim()){showBanner("Escriba 1 palabra, frase o párrafo.",true);return;}var genre=document.getElementById("genero-select").value,voice=document.getElementById("voz-select").value;var autor=getMiNombre();document.getElementById("autor-firma").value=autor;var fb=buildFree(idea,genre,voice,document.getElementById("titulo-sugerido").value,autor);document.getElementById("edit-song-title").value=fb.title;document.getElementById("edit-song-prompt").value=fb.prompt;document.getElementById("edit-song-lyrics").value=fb.lyrics;var dur=Number(document.getElementById("duracion-select").value||60);updateMain({genre:genre,bpm:fb.bpm,duration:Math.min(dur,30)});showPerc();updateBaile();showBanner("✅ '"+fb.title+"' creada por "+autor);});
-document.getElementById("btn-regen-beat").addEventListener("click",function(){var g=document.getElementById("genero-select").value;updateMain({genre:g,bpm:CATALOGO[g].bpm,duration:20});});
-document.getElementById("btn-save-song").addEventListener("click",function(){var title=document.getElementById("edit-song-title").value.trim()||"Sin Título";var genre=document.getElementById("genero-select").value;var autor=getMiNombre();if(!currentAudioBlob)updateMain({genre:genre,bpm:136,duration:20});var s=getSongs();s.unshift({id:Date.now(),title:title,genre:genre,author:autor,prompt:document.getElementById("edit-song-prompt").value,lyrics:document.getElementById("edit-song-lyrics").value});saveSongs(s);showBanner("✅ '"+title+"' guardada por "+autor+".");});
-document.getElementById("btn-download-bundle").addEventListener("click",function(){if(!CONFIG_ADMIN.perm_publico_descargar&&getUsuarioActual()&&getUsuarioActual().rol==="PUBLICO"){showBanner("Descarga no permitida para público.",true);return;}var autor=getMiNombre();if(!currentAudioBlob)updateMain({genre:document.getElementById("genero-select").value,bpm:136,duration:20});var t=(document.getElementById("edit-song-title").value||"Cancion").replace(/\s+/g,"_");var nf=t+"_por_"+autor.replace(/\s+/g,"_");triggerDownload(currentAudioBlob,nf+".wav");var txt="TÍTULO: "+document.getElementById("edit-song-title").value+"\nGÉNERO: "+document.getElementById("genero-select").value+"\nAUTOR: "+autor+"\n"+getMiFirma()+"\n\n"+getCreditos()+"\n\nPROMPT:\n"+document.getElementById("edit-song-prompt").value+"\n\nLETRA:\n"+document.getElementById("edit-song-lyrics").value;triggerDownload(new Blob([txt],{type:"text/plain"}),nf+".txt");showBanner("✅ Descargado por "+autor);});
-document.getElementById("btn-ir-video").addEventListener("click",function(){switchView("view-video");});
-document.getElementById("foto-artista").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var url=URL.createObjectURL(f);var img=new Image();img.onload=function(){fotoImg=img;var prev=document.getElementById("foto-preview");prev.src=url;prev.style.display="block";document.getElementById("foto-nombre").textContent="Foto: "+f.name;};img.src=url;});
-document.getElementById("btn-quitar-foto").addEventListener("click",function(){fotoImg=null;document.getElementById("foto-preview").style.display="none";document.getElementById("foto-nombre").textContent="Sin foto — Avatar animado";document.getElementById("foto-artista").value="";});
-function dibujarAmbiente(ctx,w,h,ambiente,t){var grad=ctx.createLinearGradient(0,0,0,h);if(ambiente==="estadio"){grad.addColorStop(0,"#0F172A");grad.addColorStop(0.5,"#1E3A8A");grad.addColorStop(1,"#000")}else if(ambiente==="playa"){grad.addColorStop(0,"#F59E0B");grad.addColorStop(0.5,"#FDE68A");grad.addColorStop(1,"#0EA5E9")}else if(ambiente==="iglesia"){grad.addColorStop(0,"#FEF3C7");grad.addColorStop(1,"#92400E")}else if(ambiente==="campo"){grad.addColorStop(0,"#14532D");grad.addColorStop(1,"#22C55E")}else if(ambiente==="salon"){grad.addColorStop(0,"#7C3AED");grad.addColorStop(0.5,"#DB2777");grad.addColorStop(1,"#0F172A")}else{grad.addColorStop(0,"#1E293B");grad.addColorStop(1,"#0F172A")}ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);for(var i=0;i<12;i++){var x=(i*97+t*30)%w;ctx.fillStyle="rgba(255,255,255,0.4)";ctx.beginPath();ctx.arc(x,40+Math.sin(t*2+i)*15,4,0,Math.PI*2);ctx.fill()}ctx.fillStyle="rgba(0,0,0,0.4)";ctx.fillRect(0,h*0.75,w,h*0.25);}
-function dibujarPersona(ctx,x,y,scale,t,conFoto){var bounce=Math.sin(t*4)*8;var sway=Math.sin(t*2)*10;if(conFoto&&fotoImg){ctx.save();ctx.beginPath();ctx.arc(x,y-40+bounce,55*scale,0,Math.PI*2);ctx.clip();ctx.drawImage(fotoImg,x-55*scale,y-95*scale+bounce,110*scale,110*scale);ctx.restore();ctx.strokeStyle="#FDE68A";ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y-40+bounce,55*scale,0,Math.PI*2);ctx.stroke()}else{ctx.fillStyle="#FDE68A";ctx.beginPath();ctx.arc(x,y-40+bounce,28*scale,0,Math.PI*2);ctx.fill();ctx.fillStyle="#0F172A";ctx.beginPath();ctx.arc(x-8,y-45+bounce,3,0,Math.PI*2);ctx.arc(x+8,y-45+bounce,3,0,Math.PI*2);ctx.fill()}ctx.strokeStyle="#fff";ctx.lineWidth=6*scale;ctx.lineCap="round";var armY=y+10+Math.sin(t*5)*12;ctx.beginPath();ctx.moveTo(x,y-10);ctx.lineTo(x-35+sway,armY);ctx.moveTo(x,y-10);ctx.lineTo(x+35-sway,armY);ctx.moveTo(x,y-10);ctx.lineTo(x,y+60);ctx.moveTo(x,y+60);ctx.lineTo(x-20+sway,y+110);ctx.moveTo(x,y+60);ctx.lineTo(x+20-sway,y+110);ctx.stroke();ctx.fillStyle="#FDE68A";ctx.font=(20*scale)+"px Arial";ctx.fillText("♪",x+40,y-60);}
-function iniciarVideo(){var canvas=document.getElementById("video-canvas");var ctx=canvas.getContext("2d");var ambiente=document.getElementById("ambiente-select").value;var epoca=document.getElementById("epoca-select").value;var genre=document.getElementById("genero-select").value;var cantidad=document.getElementById("cantidad-select").value;var titulo=document.getElementById("edit-song-title").value||"Mi Canción";var autor=getMiNombre();var start=performance.now();var dur=15;var stream=canvas.captureStream(30);videoChunks=[];try{videoRecorder=new MediaRecorder(stream,{mimeType:"video/webm"});}catch(e){videoRecorder=new MediaRecorder(stream);}videoRecorder.ondataavailable=function(e){if(e.data.size)videoChunks.push(e.data);};videoRecorder.onstop=function(){videoBlob=new Blob(videoChunks,{type:"video/webm"});var url=URL.createObjectURL(videoBlob);document.getElementById("video-player").src=url;showBanner("✅ Video generado: "+titulo+" por "+autor);};videoRecorder.start();function frame(now){var t=(now-start)/1000;if(t>dur){videoRecorder.stop();cancelAnimationFrame(animFrame);return;}dibujarAmbiente(ctx,720,400,ambiente,t);var num=cantidad.indexOf("Orquesta")>=0?5:cantidad.indexOf("Dúo")>=0?2:cantidad.indexOf("Coro")>=0?4:1;for(var i=0;i<num;i++){var x=num===1?360:150+i*140;dibujarPersona(ctx,x,240,1.1,t+i*0.5,!!fotoImg);}ctx.fillStyle="rgba(0,0,0,0.6)";ctx.fillRect(0,0,720,50);ctx.fillStyle="#fff";ctx.font="bold 22px Arial";ctx.fillText("♪ "+titulo+" — "+autor,20,32);ctx.fillStyle="#FDE68A";ctx.font="14px Arial";ctx.fillText(genre+" • "+ambiente+" • Época "+epoca+" • © "+autor+" • BASA — Lic. Pedro Baldera",20,380);animFrame=requestAnimationFrame(frame);}animFrame=requestAnimationFrame(frame);document.getElementById("ia-video-guion").innerHTML="<b>🎬 Guion:</b> 1. Entrada en "+ambiente+" • 2. Coro con baile de "+genre+" • 3. Solo con su foto • 4. Orquesta • 5. Cierre: © "+autor;}
-document.getElementById("btn-generar-video").addEventListener("click",function(){unlockAudio();if(!verificarAcceso()){showBanner("Vencido. Pida activación.",true);return;}if(!CONFIG_ADMIN.perm_publico_video&&getUsuarioActual()&&getUsuarioActual().rol==="PUBLICO"){showBanner("Video no permitido para público.",true);return;}if(!document.getElementById("edit-song-title").value){showBanner("Cree su canción primero.",true);switchView("view-crear");return;}iniciarVideo();});
-document.getElementById("btn-descargar-video").addEventListener("click",function(){if(!videoBlob){showBanner("Genere video primero.",true);return;}var autor=getMiNombre();var titulo=(document.getElementById("edit-song-title").value||"Video").replace(/\s+/g,"_");triggerDownload(videoBlob,titulo+"_Video_por_"+autor.replace(/\s+/g,"_")+".webm");showBanner("✅ Video descargado por "+autor);});
-function renderLibrary(){var el=document.getElementById("library-list");var q=(document.getElementById("lib-search").value||"").toLowerCase();var gf=document.getElementById("lib-filter-genre").value;var songs=getSongs().filter(function(s){return (gf==="Todos"||s.genre===gf)&&((s.title+s.lyrics+s.prompt).toLowerCase().indexOf(q)>=0);});el.innerHTML="";if(!songs.length){el.innerHTML='<div class="soft" style="text-align:center;font-size:13px">No hay canciones.</div>';return;}songs.forEach(function(s){var d=document.createElement("div");d.className="panel";d.style.marginTop="8px";d.innerHTML="<b>"+escapeHtml(s.title)+"</b> • "+escapeHtml(s.genre)+"<br><span style='font-size:11px'>Por: <b>"+escapeHtml(s.author)+"</b> • © "+escapeHtml(s.author)+" • BASA Lic. Pedro Baldera</span><p style='font-size:12px;color:#475569'>"+escapeHtml(s.lyrics.slice(0,120))+"...</p>";el.appendChild(d);});}
-document.getElementById("lib-search").addEventListener("input",renderLibrary);
-document.getElementById("lib-filter-genre").addEventListener("change",renderLibrary);
-if(getUsuarioActual()){mostrarApp();}
+var CONFIG_ADMIN = Object.assign({}, DEFAULT_CONFIG, JSON.parse(localStorage.getItem("basa_admin_config") || "{}"));
+var ADMIN_WHATSAPP = (CONFIG_ADMIN.whatsapp || "18297717390").replace(/\D/g, "");
+
+var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+var isAndroid = /Android/.test(navigator.userAgent);
+var elDev = document.getElementById("device-info");
+if (elDev) elDev.textContent = isIOS ? "🍎 iPhone — Online" : isAndroid ? "🤖 Android — Online" : "💻 PC / Tablet — Online 100%";
+
+function normPhone(p) {
+  var d = String(p || "").replace(/\D/g, "");
+  return d.length >= 10 ? d.slice(-10) : d;
+}
+
+function showBanner(m, e) {
+  var b = document.getElementById("status-banner");
+  document.getElementById("status-text").textContent = m;
+  b.style.background = e ? "#FEF2F2" : "#EFF6FF";
+  b.classList.remove("hidden");
+}
+document.getElementById("btn-close-banner").addEventListener("click", function() {
+  document.getElementById("status-banner").classList.add("hidden");
+});
+
+function getListaUsuarios() {
+  try { return JSON.parse(localStorage.getItem("basa_usuarios_lista") || "[]"); }
+  catch (e) { return []; }
+}
+function saveListaUsuarios(lista) {
+  localStorage.setItem("basa_usuarios_lista", JSON.stringify(lista));
+}
+function getUsuarioActual() {
+  try {
+    var u = JSON.parse(localStorage.getItem("basa_usuario_actual") || "null");
+    if (!u) return null;
+    var lista = getListaUsuarios();
+    var match = lista.find(function(item) { return normPhone(item.celular) === normPhone(u.celular); });
+    if (match) {
+      u = Object.assign({}, u, match);
+      localStorage.setItem("basa_usuario_actual", JSON.stringify(u));
+    }
+    return u;
+  } catch (e) { return null; }
+}
+
+function getMiNombre() {
+  var p = JSON.parse(localStorage.getItem("basa_perfil") || "{}");
+  return p.nombre || document.getElementById("mi-nombre").value.trim() || document.getElementById("autor-firma").value.trim() || "Artista Independiente";
+}
+function getMiFirma() {
+  var p = JSON.parse(localStorage.getItem("basa_perfil") || "{}");
+  return p.firma || ("© " + getMiNombre() + " — Todos los derechos reservados");
+}
+function getCreditos() {
+  return "Sistema: BASA Music FINAL\nÚnico Creador: Lic. Pedro Anibal Baldera Rondon\nAutor: " + getMiNombre() + "\n" + getMiFirma();
+}
+
+// ✅ VERIFICACIÓN CENTRALIZADA FULL FUNCIONAL
+function evaluarEstadoUsuario(u) {
+  var av = document.getElementById("aviso-vencido");
+  if (!u) return { ok: false, estado: "SIN_SESION", etiqueta: "SIN ACCESO", badge: "badge-block", rol: "PUBLICO" };
+
+  var esAdmin = (u.rol === "ADMIN") || (normPhone(u.celular) === normPhone(ADMIN_WHATSAPP) && normPhone(ADMIN_WHATSAPP) !== "");
+  var rol = esAdmin ? "ADMIN" : (u.rol === "COLABORADOR" ? "COLABORADOR" : "PUBLICO");
+
+  if (u.bloqueado) {
+    av.classList.remove("hidden");
+    av.innerHTML = "🚫 Su cuenta está bloqueada por el Admin. Contacte a soporte si considera que es un error. <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#B91C1C;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 WhatsApp Admin</button>";
+    return { ok: false, estado: "BLOQUEADO", etiqueta: "BLOQUEADO", badge: "badge-block", rol: rol };
+  }
+
+  if (esAdmin) {
+    av.classList.add("hidden");
+    return { ok: true, estado: "ADMIN_FULL", etiqueta: "👑 ADMIN FULL", badge: "badge-ok", rol: "ADMIN" };
+  }
+
+  if (rol === "COLABORADOR" && CONFIG_ADMIN.perm_colab_full) {
+    av.classList.add("hidden");
+    return { ok: true, estado: "COLAB_FULL", etiqueta: "👥 COLABORADOR FULL", badge: "badge-ok", rol: "COLABORADOR" };
+  }
+
+  if (u.aprobado_por_admin || u.pagado) {
+    av.classList.add("hidden");
+    return { ok: true, estado: "APROBADO", etiqueta: "✅ ACTIVO FULL", badge: "badge-ok", rol: rol };
+  }
+
+  if (CONFIG_ADMIN.modo === "GRATIS") {
+    av.classList.add("hidden");
+    return { ok: true, estado: "GRATIS", etiqueta: "🆓 GRATIS", badge: "badge-ok", rol: rol };
+  }
+
+  if (CONFIG_ADMIN.modo === "TRIAL_7") {
+    var inicio = new Date(u.fecha_instalacion || Date.now()).getTime();
+    var dias = (Date.now() - inicio) / (1000 * 60 * 60 * 24);
+    if (dias <= 7) {
+      av.classList.add("hidden");
+      var rest = Math.max(1, Math.ceil(7 - dias));
+      return { ok: true, estado: "TRIAL_7", etiqueta: "🎁 PRUEBA (" + rest + "d)", badge: "badge-trial", rol: rol };
+    }
+    av.classList.remove("hidden");
+    av.innerHTML = "⏰ Su prueba de 7 días venció. Pida activación al Admin. Precio: " + escapeHtml(CONFIG_ADMIN.precio) + " <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#B91C1C;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 Pedir Activación por WhatsApp</button>";
+    return { ok: false, estado: "VENCIDO", etiqueta: "⏰ VENCIDO", badge: "badge-block", rol: rol };
+  }
+
+  if (CONFIG_ADMIN.modo === "MENSUAL") {
+    av.classList.remove("hidden");
+    av.innerHTML = "💳 Requiere activación mensual (" + escapeHtml(CONFIG_ADMIN.precio) + "). Solicite aprobación al Admin por WhatsApp. <button type=\"button\" onclick=\"pedirActivacion()\" style=\"background:#1E3A8A;color:#fff;border:none;padding:8px;border-radius:8px;font-weight:700;margin-left:6px\">📲 Solicitar Activación</button>";
+    return { ok: false, estado: "PENDIENTE_PAGO", etiqueta: "💳 PENDIENTE", badge: "badge-trial", rol: rol };
+  }
+
+  av.classList.add("hidden");
+  return { ok: true, estado: "ACTIVO", etiqueta: "✅ ACTIVO", badge: "badge-ok", rol: rol };
+}
+
+function verificarAcceso() {
+  return evaluarEstadoUsuario(getUsuarioActual()).ok;
+}
+
+function tienePermisoAccion(accion) {
+  var u = getUsuarioActual();
+  var ev = evaluarEstadoUsuario(u);
+  if (!ev.ok) return false;
+  if (ev.rol === "ADMIN") return true;
+  if (ev.rol === "COLABORADOR" && CONFIG_ADMIN.perm_colab_full) return true;
+  if (accion === "crear") return !!CONFIG_ADMIN.perm_publico_crear;
+  if (accion === "video") return !!CONFIG_ADMIN.perm_publico_video;
+  if (accion === "descargar") return !!CONFIG_ADMIN.perm_publico_descargar;
+  return true;
+}
+
+function pedirActivacion() {
+  var u = getUsuarioActual();
+  var msg = "Hola Lic. Pedro, soy " + (u ? u.nombre : "") + " (" + (u ? u.celular : "") + "). Solicito activación en BASA Music FINAL. Modo: " + CONFIG_ADMIN.modo + " - Precio: " + CONFIG_ADMIN.precio;
+  window.open("https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+document.getElementById("btn-confirmar-instalar").addEventListener("click", function() {
+  var nombre = document.getElementById("reg-nombre").value.trim();
+  var celular = document.getElementById("reg-celular").value.trim();
+  var correo = document.getElementById("reg-correo").value.trim();
+  var chk = document.getElementById("chk-permiso").checked;
+
+  if (!chk) {
+    document.getElementById("instalar-msg").textContent = "⚠️ Marque la casilla de aceptación para continuar.";
+    document.getElementById("instalar-msg").style.color = "#B91C1C";
+    return;
+  }
+  if (!nombre || !celular) {
+    document.getElementById("instalar-msg").textContent = "⚠️ Escriba su nombre y celular primero.";
+    document.getElementById("instalar-msg").style.color = "#B91C1C";
+    return;
+  }
+
+  var esAdmin = normPhone(celular) === normPhone(ADMIN_WHATSAPP) && normPhone(ADMIN_WHATSAPP) !== "";
+  var lista = getListaUsuarios();
+  var idx = lista.findIndex(function(item) { return normPhone(item.celular) === normPhone(celular); });
+  var previo = idx >= 0 ? lista[idx] : null;
+
+  var usuario = {
+    nombre: nombre,
+    celular: celular,
+    correo: correo,
+    fecha_instalacion: (previo && previo.fecha_instalacion) || new Date().toISOString(),
+    aprobado_por_admin: esAdmin ? true : (previo ? !!previo.aprobado_por_admin : false),
+    pagado: esAdmin ? true : (previo ? !!previo.pagado : false),
+    bloqueado: previo ? !!previo.bloqueado : false,
+    rol: esAdmin ? "ADMIN" : (previo && previo.rol ? previo.rol : "PUBLICO")
+  };
+
+  if (idx >= 0) lista[idx] = usuario;
+  else lista.unshift(usuario);
+
+  saveListaUsuarios(lista);
+  localStorage.setItem("basa_usuario_actual", JSON.stringify(usuario));
+  localStorage.setItem("basa_perfil", JSON.stringify({
+    nombre: nombre,
+    celular: celular,
+    correo: correo,
+    firma: "© " + nombre + " — Todos los derechos reservados"
+  }));
+
+  document.getElementById("instalar-msg").style.color = "#047857";
+  document.getElementById("instalar-msg").textContent = "✅ ¡Instalado! Bienvenido " + nombre + ". Entrando...";
+
+  var msgAdmin = "🔔 NUEVO USUARIO BASA Music\n\nNombre: " + nombre + "\nCelular: " + celular + "\nCorreo: " + (correo || "—") + "\nFecha: " + new Date().toLocaleString() + "\nModo: " + CONFIG_ADMIN.modo;
+  window.open("https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodeURIComponent(msgAdmin), "_blank");
+
+  setTimeout(function() { mostrarApp(); }, 400);
+});
+
+function refrescarEstadoUI() {
+  var u = getUsuarioActual();
+  var ev = evaluarEstadoUsuario(u);
+  var est = document.getElementById("header-estado");
+  if (est) {
+    est.textContent = ev.etiqueta;
+    est.className = "badge " + ev.badge;
+  }
+  return ev;
+}
+
+function mostrarApp() {
+  document.getElementById("pantalla-instalar").classList.add("hidden");
+  document.getElementById("app-principal").classList.remove("hidden");
+  var u = getUsuarioActual();
+  if (u) {
+    document.getElementById("header-nombre").textContent = u.nombre;
+    document.getElementById("mi-nombre").value = u.nombre;
+    document.getElementById("mi-celular").value = u.celular;
+    document.getElementById("mi-correo").value = u.correo || "";
+    document.getElementById("autor-firma").value = u.nombre;
+  }
+  var ev = refrescarEstadoUI();
+  cargarAdmin();
+  initGenre();
+  updateBadge();
+  showBanner("✅ Bienvenido " + (u ? u.nombre : "") + " (" + ev.etiqueta + ") — Sistema Online 100%", !ev.ok);
+}
+
+if (getUsuarioActual()) {
+  document.getElementById("pantalla-instalar").classList.add("hidden");
+  document.getElementById("app-principal").classList.remove("hidden");
+}
+
+function cerrarSesion() {
+  if (confirm("¿Salir y cambiar de usuario?")) {
+    localStorage.removeItem("basa_usuario_actual");
+    location.reload();
+  }
+}
+document.getElementById("btn-cerrar-sesion").addEventListener("click", cerrarSesion);
+document.getElementById("btn-cerrar").addEventListener("click", cerrarSesion);
+
+function compartirApp() {
+  var texto = "🎵 ¡Descarga BASA Music FINAL! — Creado por Lic. Pedro Anibal Baldera Rondon\n\nCrea canciones con 1 palabra, video con tu foto, ritmo y percusión correcta.\n\n👉 Abre aquí e instala:\n" + SITE_URL + "\n\nSolo pon tu nombre, confirma instalar y listo. Gratis por 7 días.";
+  if (navigator.share) {
+    navigator.share({ title: "BASA Music FINAL", text: texto, url: SITE_URL }).catch(function() {
+      window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+    });
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+  }
+  var m = document.getElementById("instalar-msg");
+  if (m) m.textContent = "✅ Compartir abierto. Elija WhatsApp y envíe.";
+}
+document.getElementById("btn-compartir-app").addEventListener("click", compartirApp);
+document.getElementById("btn-compartir-app2").addEventListener("click", compartirApp);
+
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e) { e.preventDefault(); deferredPrompt = e; });
+document.getElementById("btn-instalar-pwa").addEventListener("click", async function() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    var r = await deferredPrompt.userChoice;
+    if (r.outcome === "accepted") document.getElementById("instalar-msg").textContent = "✅ APP instalada en su pantalla.";
+  } else {
+    if (isIOS) alert("iPhone: Pulse Compartir ⬆️ abajo > Agregar a pantalla de inicio");
+    else alert("Android: Pulse los 3 puntitos ⋮ arriba > Instalar app / Agregar a pantalla principal");
+    document.getElementById("instalar-msg").textContent = "📱 Siga los pasos para instalar. Ya está online.";
+  }
+});
+
+function guardarConfigAdmin() {
+  CONFIG_ADMIN.precio = document.getElementById("admin-precio").value;
+  CONFIG_ADMIN.whatsapp = document.getElementById("admin-whatsapp").value.replace(/\D/g, "") || "18297717390";
+  ADMIN_WHATSAPP = CONFIG_ADMIN.whatsapp;
+  localStorage.setItem("basa_admin_config", JSON.stringify(CONFIG_ADMIN));
+  refrescarEstadoUI();
+}
+function setModoCobro(modo) {
+  CONFIG_ADMIN.modo = modo;
+  guardarConfigAdmin();
+  cargarAdmin();
+  showBanner("✅ Modo cambiado a: " + modo);
+}
+function cargarAdmin() {
+  document.getElementById("admin-whatsapp").value = CONFIG_ADMIN.whatsapp;
+  document.getElementById("admin-precio").value = CONFIG_ADMIN.precio;
+  document.getElementById("modo-actual").textContent = "Modo actual: " + CONFIG_ADMIN.modo + " — Precio: " + CONFIG_ADMIN.precio + " — WhatsApp: " + CONFIG_ADMIN.whatsapp;
+  document.getElementById("perm-publico-crear").checked = !!CONFIG_ADMIN.perm_publico_crear;
+  document.getElementById("perm-publico-video").checked = !!CONFIG_ADMIN.perm_publico_video;
+  document.getElementById("perm-publico-descargar").checked = !!CONFIG_ADMIN.perm_publico_descargar;
+  document.getElementById("perm-colab-full").checked = !!CONFIG_ADMIN.perm_colab_full;
+
+  var lista = getListaUsuarios();
+  var el = document.getElementById("lista-usuarios");
+  el.innerHTML = "";
+  if (!lista.length) {
+    el.innerHTML = "<p style='font-size:12px'>No hay usuarios aún.</p>";
+    return;
+  }
+  lista.forEach(function(u, i) {
+    var estadoTxt = u.bloqueado ? "🚫 Bloqueado" : (u.aprobado_por_admin ? "✅ Aprobado" : "⏳ Pendiente");
+    var d = document.createElement("div");
+    d.style.cssText = "border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin-top:6px;font-size:13px";
+    d.innerHTML = "<b>" + escapeHtml(u.nombre) + "</b> • " + escapeHtml(u.celular) + " • <b>" + escapeHtml(u.rol || "PUBLICO") + "</b> • " + estadoTxt +
+      "<br><button type=\"button\" onclick=\"aprobarUsuario(" + i + ")\" style=\"background:#047857;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;margin-top:4px;min-height:36px\">✅ Aprobar Full</button> " +
+      "<button type=\"button\" onclick=\"hacerColaborador(" + i + ")\" style=\"background:#1E3A8A;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;min-height:36px\">👥 Colaborador</button> " +
+      "<button type=\"button\" onclick=\"eliminarUsuario(" + i + ")\" style=\"background:#B91C1C;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;min-height:36px\">🗑️ Bloquear</button>";
+    el.appendChild(d);
+  });
+}
+function aprobarUsuario(i) {
+  var l = getListaUsuarios();
+  if (!l[i]) return;
+  l[i].aprobado_por_admin = true;
+  l[i].pagado = true;
+  l[i].bloqueado = false;
+  saveListaUsuarios(l);
+  refrescarEstadoUI();
+  cargarAdmin();
+  showBanner("✅ " + l[i].nombre + " aprobado Full.");
+}
+function hacerColaborador(i) {
+  var l = getListaUsuarios();
+  if (!l[i]) return;
+  l[i].rol = "COLABORADOR";
+  l[i].aprobado_por_admin = true;
+  l[i].bloqueado = false;
+  saveListaUsuarios(l);
+  refrescarEstadoUI();
+  cargarAdmin();
+  showBanner("👥 " + l[i].nombre + " ahora es Colaborador Full.");
+}
+function eliminarUsuario(i) {
+  if (!confirm("¿Bloquear este usuario?")) return;
+  var l = getListaUsuarios();
+  if (!l[i]) return;
+  l[i].bloqueado = true;
+  l[i].aprobado_por_admin = false;
+  saveListaUsuarios(l);
+  refrescarEstadoUI();
+  cargarAdmin();
+  showBanner("🚫 Usuario bloqueado.", true);
+}
+
+document.getElementById("admin-whatsapp").addEventListener("change", function() {
+  guardarConfigAdmin();
+  showBanner("✅ WhatsApp oficial: " + CONFIG_ADMIN.whatsapp);
+});
+document.getElementById("admin-precio").addEventListener("change", function() {
+  guardarConfigAdmin();
+  showBanner("✅ Precio actualizado: " + CONFIG_ADMIN.precio);
+});
+document.getElementById("btn-guardar-permisos").addEventListener("click", function() {
+  CONFIG_ADMIN.perm_publico_crear = document.getElementById("perm-publico-crear").checked;
+  CONFIG_ADMIN.perm_publico_video = document.getElementById("perm-publico-video").checked;
+  CONFIG_ADMIN.perm_publico_descargar = document.getElementById("perm-publico-descargar").checked;
+  CONFIG_ADMIN.perm_colab_full = document.getElementById("perm-colab-full").checked;
+  guardarConfigAdmin();
+  cargarAdmin();
+  showBanner("✅ Permisos guardados.");
+});
+
+document.getElementById("btn-guardar-perfil").addEventListener("click", function() {
+  var nombre = document.getElementById("mi-nombre").value.trim() || "Artista Independiente";
+  var celular = document.getElementById("mi-celular").value.trim();
+  var correo = document.getElementById("mi-correo").value.trim();
+  var firma = document.getElementById("mi-firma").value.trim() || ("© " + nombre + " — Todos los derechos reservados");
+
+  localStorage.setItem("basa_perfil", JSON.stringify({ nombre: nombre, celular: celular, correo: correo, firma: firma }));
+  var u = getUsuarioActual();
+  if (u) {
+    u.nombre = nombre;
+    u.celular = celular;
+    u.correo = correo;
+    localStorage.setItem("basa_usuario_actual", JSON.stringify(u));
+    var l = getListaUsuarios();
+    var idx = l.findIndex(function(item) { return normPhone(item.celular) === normPhone(celular); });
+    if (idx >= 0) {
+      l[idx].nombre = nombre;
+      l[idx].correo = correo;
+      saveListaUsuarios(l);
+    }
+  }
+  document.getElementById("autor-firma").value = nombre;
+  document.getElementById("header-nombre").textContent = nombre;
+  refrescarEstadoUI();
+  showBanner("✅ Perfil guardado: " + nombre);
+});
+
+document.getElementById("btn-ver-certificado").addEventListener("click", function() {
+  var p = JSON.parse(localStorage.getItem("basa_perfil") || "{}");
+  var box = document.getElementById("certificado-box");
+  box.classList.remove("hidden");
+  box.innerHTML = "<b>📜 CERTIFICADO</b><br>Yo, <b>" + escapeHtml(p.nombre || getMiNombre()) + "</b>, dueño 100% de mi música.<br>Sistema: BASA Music — Único Creador: Lic. Pedro Anibal Baldera Rondon";
+});
+
+var CATALOGO = {
+  "Merengue Típico / Perico Ripiao": { bpm: 148, scale: [293.66,329.63,369.99,392,440,493.88,554.37,587.33], instruments: "Acordeón, güira, tambora", styleEn: "Perico Ripiao", percusion: { nombre: "Tambora + Güira", patron: "Tambora Tum-Pa", kick: [0,4,8,12], snare: [2,6,10,14] }, baile: "💃 Baila como Orquesta Típica: Zapateo rápido, giros, tambora marcando." },
+  "Merengue de Orquesta": { bpm: 136, scale: [261.63,293.66,329.63,349.23,392,440,493.88,523.25], instruments: "Trompetas, sax, tambora", styleEn: "Merengue orchestra", percusion: { nombre: "Tambora + Güira + Congas", patron: "Tambora + Conga", kick: [0,4,8,12], snare: [4,12] }, baile: "🎺 Orquesta completa bailando, coreografía de salón." },
+  "Bachata Romántica / Tradicional": { bpm: 124, scale: [220,246.94,261.63,293.66,329.63,349.23,392,440], instruments: "Requinto, bongó, güira", styleEn: "Bachata", percusion: { nombre: "Bongó + Güira", patron: "Bongó Pa-Tum", kick: [0,8], snare: [4,12] }, baile: "💕 Baila pegado romántico, pareja abrazada, pasos suaves." },
+  "Salsa Dura / Romántica": { bpm: 102, scale: [392,440,466.16,523.25,587.33,622.25,698.46,783.99], instruments: "Piano, timbales, congas, trompetas", styleEn: "Salsa", percusion: { nombre: "Clave 2-3 + Congas", patron: "Clave", kick: [0,6,10], snare: [4,12,15] }, baile: "🔥 Salsa en pareja, vueltas rápidas, mambo de calle." },
+  "Balada Pop / Sinfónica": { bpm: 76, scale: [261.63,293.66,329.63,349.23,392,440,493.88,523.25], instruments: "Piano, cuerdas", styleEn: "Pop Ballad", percusion: { nombre: "Batería Suave", patron: "Kick 1", kick: [0], snare: [8] }, baile: "💔 Canta balada con sentimiento, mano en pecho, piano atrás." },
+  "Gospel / Adoración": { bpm: 74, scale: [392,440,493.88,523.25,587.33,659.25,739.99,783.99], instruments: "Piano, Hammond, coros", styleEn: "Gospel", percusion: { nombre: "Batería Gospel + Pandereta", patron: "Pandereta", kick: [0,8], snare: [4,12] }, baile: "🙏 Adoración: Manos levantadas, coro atrás, respeto." },
+  "Dembow Dominicano / Urbano": { bpm: 118, scale: [369.99,415.30,440,493.88,554.37,587.33,659.25,739.99], instruments: "Beat Dembow, 808", styleEn: "Dembow", percusion: { nombre: "Kick Dembow + 808", patron: "Kick 0,6,8,14", kick: [0,6,8,14], snare: [3,7,11,15] }, baile: "🔥 Baila dembow urbano, cadera, barrio, estadio." }
+};
+
+var STORAGE_KEY = "basa_final_v1";
+var currentAudioUrl = "", currentAudioBlob = null, fotoImg = null, videoRecorder = null, videoChunks = [], videoBlob = null, animFrame = null, audioUnlocked = false;
+
+function getSongs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { return []; } }
+function saveSongs(l) { localStorage.setItem(STORAGE_KEY, JSON.stringify(l)); updateBadge(); }
+function updateBadge() { var el = document.getElementById("badge-count"); if (el) el.textContent = getSongs().length; }
+function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, function(c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+function switchView(id) {
+  var ev = refrescarEstadoUI();
+  if (!ev.ok && id !== "view-admin" && id !== "view-perfil") {
+    showBanner("Acceso restringido (" + ev.etiqueta + "). Solicite activación al Admin.", true);
+    return;
+  }
+  ["view-crear", "view-video", "view-biblioteca", "view-admin", "view-perfil"].forEach(function(v) {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+  document.querySelectorAll(".navbtn").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-view") === id);
+  });
+  if (id === "view-biblioteca") renderLibrary();
+  if (id === "view-admin") cargarAdmin();
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll("[data-view]").forEach(function(b) {
+  b.addEventListener("click", function() {
+    switchView(b.getAttribute("data-view"));
+  });
+});
+
+function ponerEjemplo(t) { document.getElementById("idea-text").value = t; showBanner("Ejemplo puesto. Elija género y pulse Crear."); }
+function unlockAudio() {
+  if (audioUnlocked) return;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      var ctx = new AC();
+      if (ctx.state === "suspended") ctx.resume();
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      g.gain.value = 0;
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.01);
+    }
+    audioUnlocked = true;
+  } catch (e) {}
+}
+document.addEventListener("touchstart", unlockAudio, { passive: true });
+document.addEventListener("click", unlockAudio, { passive: true });
+
+function initGenre() {
+  var g = document.getElementById("genero-select"), f = document.getElementById("lib-filter-genre");
+  if (!g) return;
+  g.innerHTML = "";
+  f.innerHTML = '<option value="Todos">Todos</option>';
+  Object.keys(CATALOGO).forEach(function(gen) {
+    g.add(new Option(gen, gen));
+    f.add(new Option(gen, gen));
+  });
+  g.onchange = function() { showPerc(); updateBaile(); };
+  showPerc();
+  updateBaile();
+}
+function showPerc() {
+  var gen = document.getElementById("genero-select").value;
+  var info = CATALOGO[gen];
+  if (!info) return;
+  document.getElementById("percusion-preview").innerHTML = '<div class="soft"><b>🥁 ' + info.percusion.nombre + '</b><br><span style="font-size:11px">' + info.percusion.patron + '</span></div>';
+  var pn = document.getElementById("percusion-now");
+  if (pn) pn.textContent = "🥁 " + info.percusion.nombre + " — " + info.percusion.patron;
+}
+function updateBaile() {
+  var gen = document.getElementById("genero-select").value;
+  var info = CATALOGO[gen];
+  if (info && document.getElementById("baile-info")) document.getElementById("baile-info").textContent = info.baile;
+}
+function buildFree(idea, genre, voice, titleSug, author) {
+  var meta = CATALOGO[genre];
+  var epoca = document.getElementById("epoca-select").value;
+  var dur = document.getElementById("duracion-select").value;
+  var clean = idea.trim();
+  var title = titleSug.trim() || (clean.split(/\s+/).slice(0, 4).join(" ") || "Canción Libre");
+  var prompt = "[" + genre + "] | [Style: " + meta.styleEn + "] | [Tempo: " + meta.bpm + " BPM] | [Vocals: " + voice + "] | [Instruments: " + meta.instruments + "] | [Percusión: " + meta.percusion.nombre + "] | [Época: " + epoca + "] | [Duración: " + dur + "s] | [Concept: " + clean + "] | [Autor: " + author + "]";
+  var lyrics = "[Intro - " + meta.instruments + " - Época " + epoca + "]\n[Verso 1]\nHoy nace una historia desde el corazón,\n" + clean + ",\nes la chispa viva que nos da identidad.\n\n[Coro — Se Repite]\n¡Que suene este " + genre + "!\n" + clean + ",\nhecho melodía, verso y canción.\n¡Que suene, que suene!\n" + clean + " para siempre.\n\n[Verso 2]\nLo que se construye con entrega real\nqueda en la memoria de quien sabe amar,\n" + clean + " nos une,\ncon ritmo y con paz.\n\n[Puente - " + meta.percusion.nombre + "]\nArreglo con " + meta.instruments + "\n\n[Coro Final — Todos Cantan]\n¡Que suene este " + genre + "!\n" + clean + ",\nhecho melodía, verso y canción.\n\n[Outro - " + author + " - " + epoca + "]\n" + getMiFirma();
+  return { title: title, bpm: meta.bpm, prompt: prompt, lyrics: lyrics };
+}
+function synthesizeBeatWavBlob(opt) {
+  opt = opt || {};
+  var genre = opt.genre || document.getElementById("genero-select").value;
+  var bpm = Number(opt.bpm || 136);
+  var duration = Number(opt.duration || 20);
+  var meta = CATALOGO[genre];
+  var scale = meta.scale;
+  var sr = 22050, total = Math.floor(sr * duration);
+  var buf = new ArrayBuffer(44 + total * 2), v = new DataView(buf);
+  var ws = function(o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, "RIFF"); v.setUint32(4, 36 + total * 2, true); ws(8, "WAVE"); ws(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  ws(36, "data"); v.setUint32(40, total * 2, true);
+  var stepDur = 60 / bpm / 4;
+  var leadPat = [0,-1,2,4,5,-1,4,2,3,-1,5,7,5,-1,4,2];
+  var bassPat = [0,0,4,0,3,0,4,0];
+  var seed = 1337;
+  var noise = function() { seed = (seed * 1664525 + 1013904223) % 4294967296; return (seed / 2147483648) - 1; };
+  var lp = 0, kickSteps = meta.percusion.kick, snareSteps = meta.percusion.snare;
+  for (var i = 0; i < total; i++) {
+    var t = i / sr, step = Math.floor(t / stepDur), local = t - step * stepDur, s16 = step % 16;
+    var lead = 0, ni = leadPat[s16];
+    if (ni >= 0) { var f = scale[ni % scale.length]; lead = 0.22 * Math.exp(-6.5 * local) * Math.sin(2 * Math.PI * f * t); }
+    var bass = 0, bi = bassPat[Math.floor((step % 32) / 4) % bassPat.length];
+    if (bi >= 0) { var bf = scale[bi % scale.length] * 0.5; bass = 0.30 * Math.exp(-4.2 * local) * Math.sin(2 * Math.PI * bf * t); }
+    var perc = 0, n = noise();
+    if (kickSteps.indexOf(s16) >= 0) { var ke = Math.exp(-15 * local); var pd = 115 * Math.exp(-24 * local) + 46; perc += 0.42 * ke * Math.sin(2 * Math.PI * pd * local); }
+    if (snareSteps.indexOf(s16) >= 0) { var se = Math.exp(-18 * local); perc += 0.22 * se * Math.sin(2 * Math.PI * 185 * local) + 0.28 * se * n; }
+    var raw = (lead * 0.85) + (bass * 0.8) + (perc * 0.8);
+    lp = lp + 0.45 * (raw - lp);
+    var fin = Math.max(-1, Math.min(1, 0.75 * raw + 0.25 * lp));
+    v.setInt16(44 + i * 2, fin * 32767, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+function updateMain(o) {
+  unlockAudio();
+  var b = synthesizeBeatWavBlob(o);
+  currentAudioBlob = b;
+  if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+  currentAudioUrl = URL.createObjectURL(b);
+  document.getElementById("main-track-player").src = currentAudioUrl;
+}
+function triggerDownload(blob, name) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+document.getElementById("btn-crear-todo").addEventListener("click", function() {
+  unlockAudio();
+  if (!tienePermisoAccion("crear")) {
+    showBanner("No tiene permiso para crear canciones o su acceso está vencido.", true);
+    return;
+  }
+  var idea = document.getElementById("idea-text").value;
+  if (!idea.trim()) { showBanner("Escriba 1 palabra, frase o párrafo.", true); return; }
+  var genre = document.getElementById("genero-select").value, voice = document.getElementById("voz-select").value;
+  var autor = getMiNombre();
+  document.getElementById("autor-firma").value = autor;
+  var fb = buildFree(idea, genre, voice, document.getElementById("titulo-sugerido").value, autor);
+  document.getElementById("edit-song-title").value = fb.title;
+  document.getElementById("edit-song-prompt").value = fb.prompt;
+  document.getElementById("edit-song-lyrics").value = fb.lyrics;
+  var dur = Number(document.getElementById("duracion-select").value || 60);
+  updateMain({ genre: genre, bpm: fb.bpm, duration: Math.min(dur, 30) });
+  showPerc(); updateBaile();
+  showBanner("✅ '" + fb.title + "' creada por " + autor);
+});
+
+document.getElementById("btn-regen-beat").addEventListener("click", function() {
+  if (!tienePermisoAccion("crear")) { showBanner("Acceso restringido.", true); return; }
+  var g = document.getElementById("genero-select").value;
+  updateMain({ genre: g, bpm: CATALOGO[g].bpm, duration: 20 });
+});
+
+document.getElementById("btn-save-song").addEventListener("click", function() {
+  if (!tienePermisoAccion("crear")) { showBanner("Acceso restringido.", true); return; }
+  var title = document.getElementById("edit-song-title").value.trim() || "Sin Título";
+  var genre = document.getElementById("genero-select").value;
+  var autor = getMiNombre();
+  if (!currentAudioBlob) updateMain({ genre: genre, bpm: 136, duration: 20 });
+  var s = getSongs();
+  s.unshift({ id: Date.now(), title: title, genre: genre, author: autor, prompt: document.getElementById("edit-song-prompt").value, lyrics: document.getElementById("edit-song-lyrics").value });
+  saveSongs(s);
+  showBanner("✅ '" + title + "' guardada por " + autor + ".");
+});
+
+document.getElementById("btn-download-bundle").addEventListener("click", function() {
+  if (!tienePermisoAccion("descargar")) { showBanner("Descarga no permitida para su perfil actual.", true); return; }
+  var autor = getMiNombre();
+  if (!currentAudioBlob) updateMain({ genre: document.getElementById("genero-select").value, bpm: 136, duration: 20 });
+  var t = (document.getElementById("edit-song-title").value || "Cancion").replace(/\s+/g, "_");
+  var nf = t + "_por_" + autor.replace(/\s+/g, "_");
+  triggerDownload(currentAudioBlob, nf + ".wav");
+  var txt = "TÍTULO: " + document.getElementById("edit-song-title").value + "\nGÉNERO: " + document.getElementById("genero-select").value + "\nAUTOR: " + autor + "\n" + getMiFirma() + "\n\n" + getCreditos() + "\n\nPROMPT:\n" + document.getElementById("edit-song-prompt").value + "\n\nLETRA:\n" + document.getElementById("edit-song-lyrics").value;
+  triggerDownload(new Blob([txt], { type: "text/plain" }), nf + ".txt");
+  showBanner("✅ Descargado por " + autor);
+});
+
+document.getElementById("btn-ir-video").addEventListener("click", function() { switchView("view-video"); });
+
+document.getElementById("foto-artista").addEventListener("change", function(e) {
+  var f = e.target.files[0]; if (!f) return;
+  var url = URL.createObjectURL(f), img = new Image();
+  img.onload = function() {
+    fotoImg = img;
+    var prev = document.getElementById("foto-preview");
+    prev.src = url; prev.style.display = "block";
+    document.getElementById("foto-nombre").textContent = "Foto: " + f.name;
+  };
+  img.src = url;
+});
+document.getElementById("btn-quitar-foto").addEventListener("click", function() {
+  fotoImg = null;
+  document.getElementById("foto-preview").style.display = "none";
+  document.getElementById("foto-nombre").textContent = "Sin foto — Avatar animado";
+  document.getElementById("foto-artista").value = "";
+});
+
+function dibujarAmbiente(ctx, w, h, ambiente, t) {
+  var grad = ctx.createLinearGradient(0, 0, 0, h);
+  if (ambiente === "estadio") { grad.addColorStop(0, "#0F172A"); grad.addColorStop(0.5, "#1E3A8A"); grad.addColorStop(1, "#000"); }
+  else if (ambiente === "playa") { grad.addColorStop(0, "#F59E0B"); grad.addColorStop(0.5, "#FDE68A"); grad.addColorStop(1, "#0EA5E9"); }
+  else if (ambiente === "iglesia") { grad.addColorStop(0, "#FEF3C7"); grad.addColorStop(1, "#92400E"); }
+  else if (ambiente === "campo") { grad.addColorStop(0, "#14532D"); grad.addColorStop(1, "#22C55E"); }
+  else if (ambiente === "salon") { grad.addColorStop(0, "#7C3AED"); grad.addColorStop(0.5, "#DB2777"); grad.addColorStop(1, "#0F172A"); }
+  else { grad.addColorStop(0, "#1E293B"); grad.addColorStop(1, "#0F172A"); }
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+  for (var i = 0; i < 12; i++) {
+    var x = (i * 97 + t * 30) % w;
+    ctx.fillStyle = "rgba(255,255,255,0.4)";
+    ctx.beginPath(); ctx.arc(x, 40 + Math.sin(t * 2 + i) * 15, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.fillRect(0, h * 0.75, w, h * 0.25);
+}
+function dibujarPersona(ctx, x, y, scale, t, conFoto) {
+  var bounce = Math.sin(t * 4) * 8, sway = Math.sin(t * 2) * 10;
+  if (conFoto && fotoImg) {
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y - 40 + bounce, 55 * scale, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(fotoImg, x - 55 * scale, y - 95 * scale + bounce, 110 * scale, 110 * scale);
+    ctx.restore();
+    ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y - 40 + bounce, 55 * scale, 0, Math.PI * 2); ctx.stroke();
+  } else {
+    ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(x, y - 40 + bounce, 28 * scale, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(x - 8, y - 45 + bounce, 3, 0, Math.PI * 2); ctx.arc(x + 8, y - 45 + bounce, 3, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 6 * scale; ctx.lineCap = "round";
+  var armY = y + 10 + Math.sin(t * 5) * 12;
+  ctx.beginPath();
+  ctx.moveTo(x, y - 10); ctx.lineTo(x - 35 + sway, armY);
+  ctx.moveTo(x, y - 10); ctx.lineTo(x + 35 - sway, armY);
+  ctx.moveTo(x, y - 10); ctx.lineTo(x, y + 60);
+  ctx.moveTo(x, y + 60); ctx.lineTo(x - 20 + sway, y + 110);
+  ctx.moveTo(x, y + 60); ctx.lineTo(x + 20 - sway, y + 110);
+  ctx.stroke();
+  ctx.fillStyle = "#FDE68A"; ctx.font = (20 * scale) + "px Arial"; ctx.fillText("♪", x + 40, y - 60);
+}
+function iniciarVideo() {
+  var canvas = document.getElementById("video-canvas"), ctx = canvas.getContext("2d");
+  var ambiente = document.getElementById("ambiente-select").value, epoca = document.getElementById("epoca-select").value;
+  var genre = document.getElementById("genero-select").value, cantidad = document.getElementById("cantidad-select").value;
+  var titulo = document.getElementById("edit-song-title").value || "Mi Canción", autor = getMiNombre();
+  var start = performance.now(), dur = 15, stream = canvas.captureStream(30);
+  videoChunks = [];
+  try { videoRecorder = new MediaRecorder(stream, { mimeType: "video/webm" }); }
+  catch (e) { videoRecorder = new MediaRecorder(stream); }
+  videoRecorder.ondataavailable = function(e) { if (e.data.size) videoChunks.push(e.data); };
+  videoRecorder.onstop = function() {
+    videoBlob = new Blob(videoChunks, { type: "video/webm" });
+    document.getElementById("video-player").src = URL.createObjectURL(videoBlob);
+    showBanner("✅ Video generado: " + titulo + " por " + autor);
+  };
+  videoRecorder.start();
+  function frame(now) {
+    var t = (now - start) / 1000;
+    if (t > dur) { videoRecorder.stop(); cancelAnimationFrame(animFrame); return; }
+    dibujarAmbiente(ctx, 720, 400, ambiente, t);
+    var num = cantidad.indexOf("Orquesta") >= 0 ? 5 : cantidad.indexOf("Dúo") >= 0 ? 2 : cantidad.indexOf("Coro") >= 0 ? 4 : 1;
+    for (var i = 0; i < num; i++) {
+      var x = num === 1 ? 360 : 150 + i * 140;
+      dibujarPersona(ctx, x, 240, 1.1, t + i * 0.5, !!fotoImg);
+    }
+    ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(0, 0, 720, 50);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 22px Arial"; ctx.fillText("♪ " + titulo + " — " + autor, 20, 32);
+    ctx.fillStyle = "#FDE68A"; ctx.font = "14px Arial"; ctx.fillText(genre + " • " + ambiente + " • Época " + epoca + " • © " + autor + " • BASA — Lic. Pedro Baldera", 20, 380);
+    animFrame = requestAnimationFrame(frame);
+  }
+  animFrame = requestAnimationFrame(frame);
+  document.getElementById("ia-video-guion").innerHTML = "<b>🎬 Guion:</b> 1. Entrada en " + ambiente + " • 2. Coro con baile de " + genre + " • 3. Solo con su foto • 4. Orquesta • 5. Cierre: © " + autor;
+}
+
+document.getElementById("btn-generar-video").addEventListener("click", function() {
+  unlockAudio();
+  if (!tienePermisoAccion("video")) {
+    showBanner("Video no permitido para su perfil actual o acceso vencido.", true);
+    return;
+  }
+  if (!document.getElementById("edit-song-title").value) {
+    showBanner("Cree su canción primero.", true);
+    switchView("view-crear");
+    return;
+  }
+  iniciarVideo();
+});
+
+document.getElementById("btn-descargar-video").addEventListener("click", function() {
+  if (!tienePermisoAccion("descargar")) { showBanner("Descarga no permitida.", true); return; }
+  if (!videoBlob) { showBanner("Genere video primero.", true); return; }
+  var autor = getMiNombre();
+  var titulo = (document.getElementById("edit-song-title").value || "Video").replace(/\s+/g, "_");
+  triggerDownload(videoBlob, titulo + "_Video_por_" + autor.replace(/\s+/g, "_") + ".webm");
+  showBanner("✅ Video descargado por " + autor);
+});
+
+function renderLibrary() {
+  var el = document.getElementById("library-list");
+  var q = (document.getElementById("lib-search").value || "").toLowerCase();
+  var gf = document.getElementById("lib-filter-genre").value;
+  var songs = getSongs().filter(function(s) {
+    return (gf === "Todos" || s.genre === gf) && ((s.title + s.lyrics + s.prompt).toLowerCase().indexOf(q) >= 0);
+  });
+  el.innerHTML = "";
+  if (!songs.length) { el.innerHTML = '<div class="soft" style="text-align:center;font-size:13px">No hay canciones.</div>'; return; }
+  songs.forEach(function(s) {
+    var d = document.createElement("div");
+    d.className = "panel"; d.style.marginTop = "8px";
+    d.innerHTML = "<b>" + escapeHtml(s.title) + "</b> • " + escapeHtml(s.genre) + "<br><span style='font-size:11px'>Por: <b>" + escapeHtml(s.author) + "</b> • © " + escapeHtml(s.author) + " • BASA Lic. Pedro Baldera</span><p style='font-size:12px;color:#475569'>" + escapeHtml(s.lyrics.slice(0, 120)) + "...</p>";
+    el.appendChild(d);
+  });
+}
+document.getElementById("lib-search").addEventListener("input", renderLibrary);
+document.getElementById("lib-filter-genre").addEventListener("change", renderLibrary);
+
+if (getUsuarioActual()) { mostrarApp(); }
 </script>
 </body>
 </html>
