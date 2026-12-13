@@ -49,6 +49,7 @@ canvas{width:100%;border-radius:12px;background:#000}
 <div style="display:flex;gap:6px;margin-top:8px"><button id="btn-instalar-pwa" class="btn-o" style="flex:1">📱 Instalar APP en Pantalla</button><button id="btn-compartir-app" class="btn-g" style="flex:1">📲 Compartir APP</button></div>
 <div id="instalar-msg" style="font-size:13px;margin-top:10px;font-weight:700;color:#047857"></div>
 <p style="font-size:11px;color:#64748B">Al confirmar, el sistema se auto-instala, se auto-registra y notifica al Admin por WhatsApp.</p>
+<div style="margin-top:8px;font-size:11px;color:#64748B">Link actual: <span id="link-actual" style="color:#1E3A8A;font-weight:700;word-break:break-all"></span></div>
 </div>
 <div class="creditos" style="margin-top:10px">© BASA Music — Único Creador: Lic. Pedro Anibal Baldera Rondon<br>El usuario es dueño 100% de su música.</div>
 </div>
@@ -98,7 +99,9 @@ canvas{width:100%;border-radius:12px;background:#000}
 <button data-view="view-perfil" style="background:none;padding:10px 0;font-size:10px;font-weight:700;color:#0F172A">👤<br>Perfil</button>
 </nav>
 <script>
-var SITE_URL="https://balderasantosyasociados.github.io/BASA_Music/";
+// ✅ DESAMARRADO - No depende del nombre del repo, funciona en cualquier link
+const SITE_URL = window.location.origin + window.location.pathname;
+document.getElementById("link-actual").textContent = SITE_URL;
 var CONFIG_ADMIN=JSON.parse(localStorage.getItem("basa_admin_config")||'{"whatsapp":"18297717390","modo":"TRIAL_7","precio":"RD$ 500 / mes","perm_publico_crear":true,"perm_publico_video":false,"perm_publico_descargar":true,"perm_colab_full":true}');
 var ADMIN_WHATSAPP=CONFIG_ADMIN.whatsapp||"18297717390";
 var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
