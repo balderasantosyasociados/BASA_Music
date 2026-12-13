@@ -9,7 +9,7 @@ PC • Celular • iPhone • Android • Tablet • Online 100%
 
 ## 🚀 Abrir Sistema - 1 Click
 
-### 👉 https://balderasantosyasociados.github.io/BASA_Music/
+### 👉 https://balderasantosyasociados.github.io/basa_music/
 
 1. Pon tu nombre + celular
 2. Pulsa ✅ PERMITIR INSTALAR Y CONFIRMAR
